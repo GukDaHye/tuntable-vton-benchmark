@@ -32,15 +32,15 @@ G = {
                    cx=895, top=488, hem=1744, body=[(508, 720), (510, 900), (500, 1000), (487, 1200), (478, 1390), (470, 1560), (464, 1752)], shoulder=(470, 598),
                    outer=[(462, 606), (330, 1050), (238, 1370), (158, 1742)], inner=[(506, 890), (497, 1040), (480, 1300), (462, 1430), (368, 1768)], period=46.6),
     "sweatshirt": dict(file="sweatshirt_charcoal", size=dict(length=0.605, chest=0.560, armpit_y=-0.272, shoulder_x=0.232, shoulder_y=-0.066, neck_w=0.084, neck_drop_front=0.092, neck_drop_back=0.022,
-                                 bicep=0.400, cuff=0.310, sleeve_under=0.380, rib=0.024, rib_ratio=(0.98, 0.88), hem_band=0.060, hem_gather=0.80, cuff_band=0.058, cuff_gather=0.60, band_stiff=3),
-                       grid=dict(nl=48), fabric=dict(density=0.34, bend=2.6e-5, stretch=6000.0, friction=0.20, drag=2.5), stiffer=1.0, folds=0.007,
-                       gain=[0.56, 0.56, 0.56], mat=dict(roughness=0.88, sheen=0.07, bump_m=0.0006, thickness_m=0.0022),
+                                 bicep=0.400, cuff=0.310, sleeve_under=0.348, rib=0.024, rib_ratio=(0.98, 0.88), hem_band=0.060, hem_gather=0.80, cuff_band=0.058, cuff_gather=0.60, band_stiff=3),
+                       grid=dict(nl=48), fabric=dict(density=0.34, bend=2.6e-5, stretch=6000.0, friction=0.20, drag=2.5), stiffer=1.0, folds=0.004,
+                       gain=[0.56, 0.56, 0.56], seam=(355, 900), mat=dict(roughness=0.88, sheen=0.07, bump_m=0.0006, thickness_m=0.0022),
                        cx=895, top=490, hem=1735, body=[(500, 800), (490, 1000), (456, 1150), (446, 1300), (441, 1400), (449, 1500), (471, 1640), (496, 1735)], shoulder=(415, 720),
                        outer=[(415, 735), (322, 1000), (242, 1250), (188, 1450), (175, 1600), (180, 1735)], inner=[(496, 830), (488, 1000), (453, 1150), (441, 1400), (438, 1515), (352, 1680), (322, 1758)]),
     "cardigan": dict(file="cardigan_burgundy", size=dict(length=0.575, chest=0.495, armpit_y=-0.210, shoulder_x=0.182, shoulder_y=-0.046, neck_w=0.080, neck_drop_front=0.106, neck_drop_back=0.022,
                                bicep=0.335, cuff=0.255, sleeve_under=0.392, rib=0.021, rib_ratio=(0.98, 0.89), hem_band=0.058, hem_gather=0.88, cuff_band=0.055, cuff_gather=0.72, band_stiff=3, placket=0.016),
                      grid=dict(nl=48), fabric=dict(density=0.27, bend=6.0e-6, stretch=4000.0, friction=0.20, drag=2.2), stiffer=1.0, folds=0.004,
-                     gain=[0.60, 0.50, 0.57], mat=dict(roughness=0.86, sheen=0.07, bump_m=0.0006, thickness_m=0.0016),
+                     gain=[0.60, 0.50, 0.57], seam=(330, 830), mat=dict(roughness=0.86, sheen=0.07, bump_m=0.0006, thickness_m=0.0016),
                      cx=893, top=468, hem=1682, body=[(535, 760), (512, 900), (482, 1000), (467, 1200), (464, 1450), (477, 1550), (494, 1682)], shoulder=(490, 570),
                      outer=[(490, 585), (392, 750), (312, 1000), (238, 1300), (203, 1500), (195, 1660), (200, 1790)], inner=[(528, 890), (482, 1000), (467, 1200), (464, 1475), (402, 1650), (362, 1806)],
                      buttons=(893, [661, 812, 962, 1110, 1259, 1407, 1557, 1634])),
@@ -66,11 +66,27 @@ class Photo:
         rgb = srgb_to_lin(cv2.imread(f"{base}_{view}_clean.png")[..., ::-1].astype(np.float32) / 255)
         m = cv2.imread(f"{base}_{view}_mask.png", 0) > 127
         m = cv2.erode(m.astype(np.uint8), np.ones((9, 9))) > 0
+        self.m = cv2.GaussianBlur(cv2.erode(m.astype(np.float32), np.ones((9, 9))), (0, 0), 4)
         ij = ndi.distance_transform_edt(~m, return_distances=False, return_indices=True)
         self.rgb = rgb[ij[0], ij[1]]                          # the cloth colour continues past the silhouette, no backdrop can enter
 
+        self.patch = None
+
     def sample(self, xy):
         return cv2.remap(self.rgb, xy[..., 0].astype(np.float32), xy[..., 1].astype(np.float32), cv2.INTER_CUBIC)
+
+    def sample_filled(self, xy, cx, cy, half=(150, 110), seam=None):
+        """Like sample, but where the pattern reaches past the photographed cloth it gets real cloth from a clean patch (mirrored tiling)."""
+        x, y = xy[..., 0].astype(np.float32), xy[..., 1].astype(np.float32)
+        tri = lambda v, c, h: c + np.abs((v - c + h) % (4 * h) - 2 * h) - h
+        a = self.sample(xy)
+        b = cv2.remap(self.rgb, tri(x, cx, half[0]).astype(np.float32), tri(y, cy, half[1]).astype(np.float32), cv2.INTER_CUBIC)
+        k = np.clip(cv2.remap(self.m, x, y, cv2.INTER_LINEAR), 0, 1)[..., None]
+        if seam:                                              # the photographed armhole seam is not part of the body panel
+            c0, w, yb = seam
+            t = lambda v: np.clip(v, 0, 1)[..., None]
+            k = k * (1 - t((np.abs(x - c0) - w) / 25) * t((yb - y) / 40))
+        return a * k + b * (1 - k)
 
 
 def panel_nodes(P, name, g, mirror_x):
@@ -80,7 +96,8 @@ def panel_nodes(P, name, g, mirror_x):
     yb = np.array([p[1] for p in L], float)
     hw = np.array([g["cx"] - p[0] for p in L], float) - 10
     y = g["top"] - F[..., 1] * k
-    y = np.minimum(y, g["hem"] - 14)
+    lim = g["hem"] - 14
+    y = np.where(y > lim, 2 * lim - y, y)                     # mirrored, not clamped: no streaks
     half = np.interp(y, yb, hw)
     width = np.abs(F[:, -1:, 0])                              # half width of each pattern row
     f = F[..., 0] / width
@@ -101,7 +118,8 @@ def sleeve_nodes(P, name, g, view):
     out = np.zeros((nl + 1, na + 1, 2))
     below = F[..., 1] - (-P["size"]["sleeve_under"])          # distance to the cuff edge, m
     for j, c in enumerate(cols):
-        d = np.maximum(below[:, c] * k, 14)                                   # photo pixels up from the cuff
+        d = below[:, c] * k
+        d = np.where(d < 14, 28 - d, d)                                   # photo pixels up from the cuff
         po, _ = polyline(g["outer"], np.clip(1 - d / lo, 0.0, 1))
         pi, _ = polyline(g["inner"], np.clip(1 - d / li, 0.0, 1))
         e = 0.05 + 0.87 * a[j]
@@ -284,17 +302,18 @@ def textures(P, gid, g, assets, out):
             nodes[v], _ = panel_nodes(P, v, g, 1)
             nodes[v] = nodes[v][::-1]
         col, Yf = {}, {}
+        take = (lambda v, xy, seam=None: ph[v].sample(xy)) if g.get("period") else (lambda v, xy, seam=None: ph[v].sample_filled(xy, g["cx"] - 170, 1050, seam=seam))
         for v in ("front", "back"):
             nd = nodes[v].copy()
             if v == "back":                                    # seen from behind, the wearer's left is on the viewer's left
                 nd[..., 0] = 2 * g["cx"] - nd[..., 0]
             w, h = size(v)
-            col[v] = ph[v].sample(grid_map(nd, w, h))
+            col[v] = take(v, grid_map(nd, w, h), seam=(g["cx"], *g["seam"]) if g.get("seam") else None)
             Yf[v] = grid_map(P["flat"][v][::-1], w, h)[..., 1]
         for side, s in (("sleeve_left", "sl"), ("sleeve_right", "sr")):
             for v, e in (("front", "f"), ("back", "b")):
                 w, h = size(s + e)
-                col[s + e] = ph[v].sample(grid_map(sleeve_nodes(P, side, g, v), w, h))
+                col[s + e] = take(v, grid_map(sleeve_nodes(P, side, g, v), w, h))
                 c0 = slice(0, na + 1) if v == "front" else slice(na, 2 * na + 1)
                 Yf[s + e] = grid_map(P["flat"][side][:, c0], w, h)[..., 1]
         ref = None
