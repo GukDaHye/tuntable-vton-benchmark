@@ -1,0 +1,104 @@
+{
+  "frame_count": 36,
+  "width": 720,
+  "height": 1280,
+  "scenarios": [
+    {
+      "id": "scenario_a_original",
+      "label_en": "A. Original (White Tee)",
+      "label_ko": "원본 (화이트 티)"
+    },
+    {
+      "id": "scenario_b_stripe",
+      "label_en": "B. Stripe Longsleeve",
+      "label_ko": "스트라이프 긴팔"
+    },
+    {
+      "id": "scenario_c_sweatshirt",
+      "label_en": "C. Charcoal Sweatshirt",
+      "label_ko": "차콜 맨투맨"
+    },
+    {
+      "id": "scenario_d_cardigan",
+      "label_en": "D. Burgundy Cardigan",
+      "label_ko": "버건디 가디건"
+    }
+  ],
+  "tracks": {
+    "track_1": {
+      "total": 90,
+      "verdict": "PASS",
+      "veto": 0,
+      "identity_hair": 23,
+      "garment_detail": 22,
+      "multi_swap_consistency": 22,
+      "rotation_360": 23,
+      "label_ko": "Track 1: 2D VTON → Wan2.2 영상",
+      "stack": "FASHN VTON v1.5 + Wan2.2-I2V-A14B (40 steps, bf16)",
+      "license_status": "CONDITIONAL",
+      "license_badge": "조건부 상용 (FASHN Parser 제거 시 Clean)",
+      "initial_sec": 1122.65,
+      "warm_swap_sec": 1072.77,
+      "warm_swap_per_garment": {
+        "scenario_b_stripe": 1071.87,
+        "scenario_c_sweatshirt": 1073.37,
+        "scenario_d_cardigan": 1073.06
+      },
+      "peak_vram_gb": 95.04,
+      "cum_3_sec": 4340.96,
+      "cum_10_sec": 11850.35,
+      "strengths": "최고 첫인상 인물/헤어 실사감(23/25), 뒷면 치마 주름·가디건 무지 뒷면 자연스러움",
+      "caveats": "벌당 17.9분·95GB VRAM, 스트라이프 후면 하단 미세 슬릿, 뒷면 사진 미반영(추론)"
+    },
+    "track_2": {
+      "total": 87,
+      "verdict": "PASS",
+      "veto": 0,
+      "identity_hair": 22,
+      "garment_detail": 20,
+      "multi_swap_consistency": 23,
+      "rotation_360": 22,
+      "label_ko": "Track 2: 2D VTON → LHM-1B 3DGS",
+      "stack": "FASHN VTON v1.5 + LHM-1B (40K Gaussians) + gsplat",
+      "license_status": "NON_COMMERCIAL",
+      "license_badge": "현 상태 상용 불가 (SMPL-X·Sapiens·Multi-HMR 등 NC)",
+      "initial_sec": 49.94,
+      "warm_swap_sec": 23.97,
+      "warm_swap_per_garment": {
+        "scenario_b_stripe": 36.29,
+        "scenario_c_sweatshirt": 17.65,
+        "scenario_d_cardigan": 17.97
+      },
+      "peak_vram_gb": 21.02,
+      "cum_3_sec": 121.85,
+      "cum_10_sec": 289.64,
+      "strengths": "최고 교체 속도(17.7~24초/벌, 10벌 4.8분), 21GB VRAM, 2.72MB PLY, 높은 정면 실사감",
+      "caveats": "SMPL-X/Sapiens 등 8개 NC 컴포넌트, 40K Gaussian 흐림(원본 글자·치마 뒷주름 손실)"
+    },
+    "track_3": {
+      "total": 92,
+      "verdict": "PASS",
+      "veto": 0,
+      "identity_hair": 19,
+      "garment_detail": 24,
+      "multi_swap_consistency": 25,
+      "rotation_360": 24,
+      "label_ko": "Track 3: GNM 3D + Warp XPBD + Cycles",
+      "stack": "GNM Head/Body + Mode 2 + NVIDIA Warp XPBD + Cycles CUDA",
+      "license_status": "COMMERCIAL_OK",
+      "license_badge": "100% 상용 Clean (Apache-2.0, NC 0건)",
+      "initial_sec": 169.54,
+      "warm_swap_sec": 247.38,
+      "warm_swap_per_garment": {
+        "scenario_b_stripe": 305.86,
+        "scenario_c_sweatshirt": 223.44,
+        "scenario_d_cardigan": 212.83
+      },
+      "peak_vram_gb": 4.48,
+      "cum_3_sec": 911.67,
+      "cum_10_sec": 2643.31,
+      "strengths": "최고 총점(92/100)·앞/뒤 실측 정확도(3D 단추 8개·스트라이프 정합)·100% 인물/하의 고정·4.48GB VRAM·상용 Clean",
+      "caveats": "얼굴/헤어 3D CG 격차(19/25), 서버 Cycles 렌더 비중(184s/벌 — 웹GL 전환 시 단축 가능)"
+    }
+  }
+}
