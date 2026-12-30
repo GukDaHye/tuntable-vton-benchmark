@@ -1,0 +1,8 @@
+[
+  {"scenario": "scenario_a_original", "view": "front", "defect": "Tee lettering keeps its position and size but is not legible.", "cause": "40,000 Gaussians cannot resolve thin strokes; the 2D input is sharp."},
+  {"scenario": "all", "view": "60-300 deg", "defect": "Skirt colour bleeds over the top's back/side hem (clear on A and C at 120 and 240 deg, visible on B at 120 deg, slight on D).", "cause": "Unseen-region prediction by LHM from one front photo."},
+  {"scenario": "all", "view": "back and sides", "defect": "Skirt pleats are lost and the skirt shows yellow blotches; hair is smoother than in front, with lighter patches at the nape.", "cause": "Unseen-region prediction by LHM."},
+  {"scenario": "scenario_b_stripe", "view": "all", "defect": "Navy stripes render lighter and softer than the garment photo; sleeve stripes break up at some side angles.", "cause": "Gaussian size versus stripe width; FASHN also merges two stripes near the lower hem in 2D."},
+  {"scenario": "all", "view": "back", "defect": "The garment back is predicted by LHM, not taken from the supplied back photo.", "cause": "FASHN and LHM accept one front image; the back PNGs are not used in this track."},
+  {"scenario": "experiment", "view": "front", "defect": "80,000-Gaussian variant was rejected: slightly darker stripes, but the face changed and inference took about twice as long.", "cause": "LHM-1B was trained with 40,000 query points."}
+]

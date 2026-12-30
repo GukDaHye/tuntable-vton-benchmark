@@ -1,0 +1,718 @@
+{
+  "track": "track_2",
+  "pipeline": "FASHN VTON v1.5 -> LHM-1B 3DGS -> gsplat orbit",
+  "attempt": 1,
+  "timing": {
+    "initial_avatar_sec": 39.075,
+    "initial_breakdown": {
+      "lhm_model_load_sec": 27.437,
+      "body_estimation_sec": 0.464,
+      "scenario_a": {
+        "preprocess_sec": 2.386,
+        "gaussian_inference_sec": 5.39,
+        "render_sec": 1.189,
+        "encode_and_png_sec": 2.145,
+        "ply_save_sec": 0.048,
+        "total_sec": 11.174,
+        "gaussians": 40000,
+        "ply_bytes": 2720415
+      }
+    },
+    "vton_model_load_sec": 10.862,
+    "initial_avatar_sec_including_vton_load": 49.937,
+    "warm_swap_sec": {
+      "scenario_b_stripe": 36.29,
+      "scenario_c_sweatshirt": 17.652,
+      "scenario_d_cardigan": 17.969
+    },
+    "warm_swap_sec_avg": 23.97,
+    "warm_breakdown": {
+      "scenario_b_stripe": {
+        "vton_sec": 10.046,
+        "preprocess_sec": 9.183,
+        "gaussian_inference_sec": 14.206,
+        "render_sec": 0.661,
+        "encode_and_png_sec": 2.148,
+        "ply_save_sec": 0.047,
+        "total_sec": 26.244,
+        "gaussians": 40000,
+        "ply_bytes": 2720415
+      },
+      "scenario_c_sweatshirt": {
+        "vton_sec": 8.041,
+        "preprocess_sec": 0.502,
+        "gaussian_inference_sec": 6.261,
+        "render_sec": 0.666,
+        "encode_and_png_sec": 2.135,
+        "ply_save_sec": 0.047,
+        "total_sec": 9.611,
+        "gaussians": 40000,
+        "ply_bytes": 2720415
+      },
+      "scenario_d_cardigan": {
+        "vton_sec": 8.393,
+        "preprocess_sec": 0.487,
+        "gaussian_inference_sec": 6.256,
+        "render_sec": 0.672,
+        "encode_and_png_sec": 2.113,
+        "ply_save_sec": 0.048,
+        "total_sec": 9.576,
+        "gaussians": 40000,
+        "ply_bytes": 2720415
+      }
+    },
+    "actual_total_a_to_d_sec": 121.848,
+    "projected_3_garment_sec": 110.986,
+    "projected_10_garment_sec": 278.778,
+    "note": "VTON and LHM ran as two processes in separate envs, one after the other; warm = VTON swap + LHM reconstruction + 144-view render + MP4/PNG/PLY writing."
+  },
+  "vram": {
+    "peak_vram_own_gb": 21.021,
+    "peak_vram_gpu_gb": 28.505,
+    "residual_vram_own_mib": 0,
+    "foreign_active": true,
+    "stages": {
+      "vton": {
+        "peak_vram_own_gb": 6.848,
+        "peak_vram_gpu_gb": 21.588,
+        "residual_vram_own_mib": 0,
+        "foreign_active": true,
+        "foreign_peak_mib": 15074,
+        "wall_time_sec": 39.14,
+        "exit_code": 0,
+        "gpu_lock_held": true
+      },
+      "lhm": {
+        "peak_vram_own_gb": 21.021,
+        "peak_vram_gpu_gb": 28.505,
+        "residual_vram_own_mib": 0,
+        "foreign_active": true,
+        "foreign_peak_mib": 7648,
+        "wall_time_sec": 86.66,
+        "exit_code": 0,
+        "gpu_lock_held": true
+      }
+    }
+  },
+  "gaussians": {
+    "scenario_a_original": {
+      "count": 40000,
+      "ply_bytes": 2720415
+    },
+    "scenario_b_stripe": {
+      "count": 40000,
+      "ply_bytes": 2720415
+    },
+    "scenario_c_sweatshirt": {
+      "count": 40000,
+      "ply_bytes": 2720415
+    },
+    "scenario_d_cardigan": {
+      "count": 40000,
+      "ply_bytes": 2720415
+    }
+  },
+  "settings": {
+    "vton": {
+      "steps": 50,
+      "guidance_scale": 1.5,
+      "seed": 42,
+      "segmentation_free": true,
+      "category": "tops",
+      "garment_photo_type": "flat-lay"
+    },
+    "lhm": {
+      "pose_mode": "upright",
+      "views": 144,
+      "camera": {
+        "center": [
+          -0.004601582884788513,
+          -0.4625241756439209,
+          -0.00850711390376091
+        ],
+        "cam_y": -0.07139202356338514,
+        "focal": 3510.1909746404817,
+        "cy": 409.0880000000001,
+        "dist": 6.0,
+        "subject_height_m": 1.7940904200077057
+      },
+      "betas": [
+        0.1734,
+        -0.8939,
+        -0.3159,
+        0.2704,
+        -0.0419,
+        0.2162,
+        0.0643,
+        0.2607,
+        0.1279,
+        0.0688
+      ]
+    }
+  },
+  "output_checks": {
+    "videos": {
+      "scenario_a_original": {
+        "codec_name": "h264",
+        "width": 720,
+        "height": 1280,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "24/1",
+        "duration": "6.000000",
+        "nb_read_frames": "144",
+        "bytes": 631739
+      },
+      "scenario_b_stripe": {
+        "codec_name": "h264",
+        "width": 720,
+        "height": 1280,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "24/1",
+        "duration": "6.000000",
+        "nb_read_frames": "144",
+        "bytes": 760872
+      },
+      "scenario_c_sweatshirt": {
+        "codec_name": "h264",
+        "width": 720,
+        "height": 1280,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "24/1",
+        "duration": "6.000000",
+        "nb_read_frames": "144",
+        "bytes": 632702
+      },
+      "scenario_d_cardigan": {
+        "codec_name": "h264",
+        "width": 720,
+        "height": 1280,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "24/1",
+        "duration": "6.000000",
+        "nb_read_frames": "144",
+        "bytes": 658745
+      }
+    },
+    "frames": {
+      "scenario_a_original": {
+        "count": 36,
+        "size_wh": [
+          720,
+          1280
+        ],
+        "subject_height_frac_min_max": [
+          0.8297,
+          0.8422
+        ],
+        "top_px_min_max": [
+          110,
+          112
+        ],
+        "bottom_px_min_max": [
+          1172,
+          1188
+        ],
+        "silhouette_width_px_front_side_back": [
+          323,
+          189,
+          324
+        ],
+        "corner_rgb": [
+          216,
+          214,
+          208
+        ],
+        "step_mean_abs_diff_min_max": [
+          2.2,
+          3.399
+        ],
+        "loop_closure_diff_350_to_0": 2.637
+      },
+      "scenario_b_stripe": {
+        "count": 36,
+        "size_wh": [
+          720,
+          1280
+        ],
+        "subject_height_frac_min_max": [
+          0.8336,
+          0.843
+        ],
+        "top_px_min_max": [
+          102,
+          105
+        ],
+        "bottom_px_min_max": [
+          1168,
+          1182
+        ],
+        "silhouette_width_px_front_side_back": [
+          303,
+          181,
+          299
+        ],
+        "corner_rgb": [
+          216,
+          214,
+          208
+        ],
+        "step_mean_abs_diff_min_max": [
+          2.86,
+          4.211
+        ],
+        "loop_closure_diff_350_to_0": 3.312
+      },
+      "scenario_c_sweatshirt": {
+        "count": 36,
+        "size_wh": [
+          720,
+          1280
+        ],
+        "subject_height_frac_min_max": [
+          0.8305,
+          0.8414
+        ],
+        "top_px_min_max": [
+          109,
+          111
+        ],
+        "bottom_px_min_max": [
+          1171,
+          1186
+        ],
+        "silhouette_width_px_front_side_back": [
+          312,
+          194,
+          310
+        ],
+        "corner_rgb": [
+          216,
+          214,
+          208
+        ],
+        "step_mean_abs_diff_min_max": [
+          2.438,
+          4.403
+        ],
+        "loop_closure_diff_350_to_0": 2.912
+      },
+      "scenario_d_cardigan": {
+        "count": 36,
+        "size_wh": [
+          720,
+          1280
+        ],
+        "subject_height_frac_min_max": [
+          0.8328,
+          0.8438
+        ],
+        "top_px_min_max": [
+          107,
+          109
+        ],
+        "bottom_px_min_max": [
+          1173,
+          1187
+        ],
+        "silhouette_width_px_front_side_back": [
+          312,
+          219,
+          308
+        ],
+        "corner_rgb": [
+          216,
+          214,
+          208
+        ],
+        "step_mean_abs_diff_min_max": [
+          2.354,
+          4.714
+        ],
+        "loop_closure_diff_350_to_0": 2.943
+      }
+    }
+  },
+  "license_audit": {
+    "summary": {
+      "commercial_ready": false,
+      "blocking_components": [
+        "SMPL-X (code + model)",
+        "FLAME 2019",
+        "Multi-HMR 896-L",
+        "Sapiens-1B",
+        "VGGHeads",
+        "FASHN Human Parser (NVIDIA SegFormer licence)",
+        "GFPGAN StyleGAN2/DFDNet portions",
+        "ArcFace ResNet18 (no licence stated)"
+      ],
+      "note": "'Apache-2.0' is true for the LHM repository licence file and the FASHN VTON code/weights, but not for the full runtime of either stage."
+    },
+    "components": [
+      {
+        "component": "fashn-AI/fashn-vton-1.5",
+        "role": "2D upper-garment swap",
+        "code_license": "Apache-2.0",
+        "weights_and_prior_license": "Apache-2.0",
+        "commercial_ok": true,
+        "loaded_at_runtime": true,
+        "source": "github LICENSE; huggingface.co/fashn-ai/fashn-vton-1.5"
+      },
+      {
+        "component": "fashn-ai/fashn-human-parser",
+        "role": "clothing/body segmentation inside FASHN VTON",
+        "code_license": "NVIDIA Source Code License for SegFormer (inherited)",
+        "weights_and_prior_license": "NVIDIA Source Code License for SegFormer: research or evaluation only (sec. 3.3)",
+        "commercial_ok": false,
+        "loaded_at_runtime": true,
+        "source": "huggingface.co/fashn-ai/fashn-human-parser; github NVlabs/SegFormer LICENSE",
+        "commercial_replacement": "Skip it: the garments already have SAM 2.1 masks and segmentation-free mode does not mask the person; or train a parser on a permissive backbone. FASHN's paid licence is another route.",
+        "note": "Pulled in automatically by the pipeline; FASHN's README links to it as a third-party licence."
+      },
+      {
+        "component": "DWPose / YOLOX (ONNX)",
+        "role": "person keypoints inside FASHN VTON",
+        "code_license": "Apache-2.0",
+        "weights_and_prior_license": "Apache-2.0",
+        "commercial_ok": true,
+        "loaded_at_runtime": true,
+        "source": "huggingface.co/fashn-ai/DWPose"
+      },
+      {
+        "component": "aigc3d/LHM",
+        "role": "single-image 3DGS avatar",
+        "code_license": "Apache-2.0 (repo LICENSE), but it vendors MPI smplx code",
+        "weights_and_prior_license": "CC-BY-4.0 for 3DAIGC/LHM-1B model card",
+        "commercial_ok": false,
+        "loaded_at_runtime": true,
+        "source": "github aigc3d/LHM LICENSE; huggingface.co/3DAIGC/LHM-1B README",
+        "commercial_replacement": "Retrain without SMPL-X/Sapiens conditioning, or use a licensed avatar vendor.",
+        "note": "The checkpoint licence is permissive with attribution, but the model cannot run without the non-commercial priors below."
+      },
+      {
+        "component": "LHM/models/rendering/smplx (vendored) and pip smplx",
+        "role": "body model layers",
+        "code_license": "MPI non-commercial scientific research licence",
+        "weights_and_prior_license": null,
+        "commercial_ok": false,
+        "loaded_at_runtime": true,
+        "source": "LICENSE file inside the LHM repo folder; github vchoutas/smplx",
+        "commercial_replacement": "Buy the Meshcapade/MPI commercial SMPL-X licence (covers the template, not LHM's non-commercial training inputs), or retrain LHM's query points and skinning on an Apache-2.0 body (GNM, MHR or Naver Anny)."
+      },
+      {
+        "component": "SMPL-X body model (SMPLX_NEUTRAL/MALE/FEMALE.npz)",
+        "role": "query points, skinning, pose",
+        "code_license": null,
+        "weights_and_prior_license": "MPI non-commercial scientific research licence",
+        "commercial_ok": false,
+        "loaded_at_runtime": true,
+        "source": "smplx LICENSE",
+        "commercial_replacement": "Buy the Meshcapade/MPI commercial SMPL-X licence (covers the template, not LHM's non-commercial training inputs), or retrain LHM's query points and skinning on an Apache-2.0 body (GNM, MHR or Naver Anny)."
+      },
+      {
+        "component": "MANO_SMPLX_vertex_ids.pkl",
+        "role": "hand vertex index lookup",
+        "code_license": null,
+        "weights_and_prior_license": "MPI non-commercial scientific research licence",
+        "commercial_ok": false,
+        "loaded_at_runtime": true,
+        "source": "smplx LICENSE",
+        "commercial_replacement": "Goes away with SMPL-X."
+      },
+      {
+        "component": "FLAME (2019/generic_model.pkl, FLAME_NEUTRAL.pkl)",
+        "role": "expression basis for the head",
+        "code_license": null,
+        "weights_and_prior_license": "MPI non-commercial scientific research licence",
+        "commercial_ok": false,
+        "loaded_at_runtime": true,
+        "source": "flame.is.tue.mpg.de/modellicense.html",
+        "commercial_replacement": "GNM Head (Apache-2.0)."
+      },
+      {
+        "component": "Multi-HMR 896-L",
+        "role": "body shape and pose from the photo",
+        "code_license": "NAVER non-commercial licence",
+        "weights_and_prior_license": "NAVER non-commercial licence",
+        "commercial_ok": false,
+        "loaded_at_runtime": true,
+        "source": "github naver/multi-hmr LICENSE.txt",
+        "commercial_replacement": "Fit an Apache-2.0 body (GNM/MHR/Anny) to DWPose keypoints; this track needs one static pose and shape only.",
+        "note": "NAVER publishes an Anny-based checkpoint under a separate licence that was not reviewed here."
+      },
+      {
+        "component": "Sapiens-1B",
+        "role": "body image encoder",
+        "code_license": "CC-BY-NC-4.0",
+        "weights_and_prior_license": "CC-BY-NC-4.0",
+        "commercial_ok": false,
+        "loaded_at_runtime": true,
+        "source": "github facebookresearch/sapiens LICENSE; huggingface.co/facebook/sapiens-pretrain-1b",
+        "commercial_replacement": "DINOv2 (Apache-2.0) at high resolution, with LHM retrained."
+      },
+      {
+        "component": "DINOv2 ViT-L/14 reg",
+        "role": "head image encoder",
+        "code_license": "Apache-2.0",
+        "weights_and_prior_license": "Apache-2.0",
+        "commercial_ok": true,
+        "loaded_at_runtime": true,
+        "source": "github facebookresearch/dinov2 LICENSE"
+      },
+      {
+        "component": "SAM 2.1 Hiera-L",
+        "role": "person mask",
+        "code_license": "Apache-2.0",
+        "weights_and_prior_license": "Apache-2.0",
+        "commercial_ok": true,
+        "loaded_at_runtime": true,
+        "source": "github hitsz-zuoqi/sam2 LICENSE"
+      },
+      {
+        "component": "BiRefNet",
+        "role": "box prior for SAM 2.1",
+        "code_license": "MIT",
+        "weights_and_prior_license": "MIT",
+        "commercial_ok": true,
+        "loaded_at_runtime": true,
+        "source": "github ZhengPeng7/BiRefNet LICENSE"
+      },
+      {
+        "component": "VGGHeads-L (via GAGAvatar_track files)",
+        "role": "head crop",
+        "code_license": "MIT",
+        "weights_and_prior_license": "CC-BY-NC-4.0",
+        "commercial_ok": false,
+        "loaded_at_runtime": true,
+        "source": "github KupynOrest/head_detector LICENSE; huggingface.co/okupyn/vgg_heads",
+        "commercial_replacement": "YOLOX/DWPose face keypoints (Apache-2.0) are enough to crop the head."
+      },
+      {
+        "component": "GFPGAN v1.3",
+        "role": "face super-resolution on LHM's head input",
+        "code_license": "Apache-2.0 except StyleGAN2 (NVIDIA non-commercial) and DFDNet (CC BY-NC-SA 4.0) portions",
+        "weights_and_prior_license": "Same repository licence; no separate weights licence",
+        "commercial_ok": false,
+        "loaded_at_runtime": true,
+        "source": "github TencentARC/GFPGAN LICENSE",
+        "commercial_replacement": "Disable face enhancement (Real-ESRGAN only, BSD-3-Clause)."
+      },
+      {
+        "component": "Real-ESRGAN / BasicSR / facexlib",
+        "role": "super-resolution, face alignment",
+        "code_license": "BSD-3-Clause / Apache-2.0 / MIT",
+        "weights_and_prior_license": "Same as code; facexlib detector weights have no separate licence",
+        "commercial_ok": true,
+        "loaded_at_runtime": true,
+        "source": "github LICENSE files"
+      },
+      {
+        "component": "ArcFace ResNet18",
+        "role": "identity loss network, built by the model constructor but unused in inference",
+        "code_license": "No licence stated (ronghuaiyang/arcface-pytorch)",
+        "weights_and_prior_license": "No licence stated",
+        "commercial_ok": false,
+        "loaded_at_runtime": true,
+        "source": "GitHub API: license null",
+        "commercial_replacement": "Remove: it is training-only."
+      },
+      {
+        "component": "gsplat 1.4.0",
+        "role": "Gaussian rasteriser actually used",
+        "code_license": "Apache-2.0",
+        "weights_and_prior_license": null,
+        "commercial_ok": true,
+        "loaded_at_runtime": true,
+        "source": "github nerfstudio-project/gsplat LICENSE"
+      },
+      {
+        "component": "diff-gaussian-rasterization (Inria)",
+        "role": "LHM's default rasteriser",
+        "code_license": "Inria/MPII non-commercial research licence",
+        "weights_and_prior_license": null,
+        "commercial_ok": false,
+        "loaded_at_runtime": false,
+        "source": "github graphdeco-inria/gaussian-splatting LICENSE.md",
+        "commercial_replacement": "Already replaced by gsplat in this track.",
+        "note": "NOT installed: LHM's import is satisfied by a stub that raises if called."
+      },
+      {
+        "component": "PyTorch3D 0.7.6",
+        "role": "KNN, mesh subdivision, transforms",
+        "code_license": "BSD-3-Clause",
+        "weights_and_prior_license": null,
+        "commercial_ok": true,
+        "loaded_at_runtime": true,
+        "source": "github facebookresearch/pytorch3d"
+      },
+      {
+        "component": "FFmpeg + libx264",
+        "role": "MP4 encoding",
+        "code_license": "GPL-2.0-or-later when built with libx264",
+        "weights_and_prior_license": null,
+        "commercial_ok": true,
+        "loaded_at_runtime": true,
+        "source": "contract.json asks for libx264",
+        "commercial_replacement": "Use an LGPL build with NVENC if FFmpeg is redistributed.",
+        "note": "Called as a separate program; GPL terms matter only when distributing the binary."
+      }
+    ]
+  },
+  "runtime_files_opened": {
+    "vton": [
+      {
+        "path": "/home/higgs/turntable-vton-bench/cache/hf/hub/models--fashn-ai--fashn-human-parser/snapshots/1f80c34dbab321c5730dda5c3fea279fd3e97498/model.safetensors",
+        "bytes": 256146352
+      },
+      {
+        "path": "/home/higgs/turntable-vton-bench/third_party/fashn_weights/dwpose/dw-ll_ucoco_384.onnx",
+        "bytes": 134399116
+      },
+      {
+        "path": "/home/higgs/turntable-vton-bench/third_party/fashn_weights/dwpose/yolox_l.onnx",
+        "bytes": 216746733
+      },
+      {
+        "path": "/home/higgs/turntable-vton-bench/third_party/fashn_weights/model.safetensors",
+        "bytes": 1943668048
+      }
+    ],
+    "lhm": [
+      {
+        "path": "/home/higgs/turntable-vton-bench/cache/torch/hub/checkpoints/dinov2_vitl14_reg4_pretrain.pth",
+        "bytes": 1217607321
+      },
+      {
+        "path": "/home/higgs/turntable-vton-bench/envs/track2/lib/python3.10/site-packages/gfpgan/weights/GFPGANv1.3.pth",
+        "bytes": 348632874
+      },
+      {
+        "path": "/home/higgs/turntable-vton-bench/third_party/LHM/gfpgan/weights/detection_Resnet50_Final.pth",
+        "bytes": 109497761
+      },
+      {
+        "path": "/home/higgs/turntable-vton-bench/third_party/LHM/gfpgan/weights/parsing_parsenet.pth",
+        "bytes": 85331193
+      },
+      {
+        "path": "/home/higgs/turntable-vton-bench/third_party/LHM/pretrained_models/BiRefNet-general-epoch_244.pth",
+        "bytes": 885082437
+      },
+      {
+        "path": "/home/higgs/turntable-vton-bench/third_party/LHM/pretrained_models/RealESRGAN_x4plus.pth",
+        "bytes": 67040989
+      },
+      {
+        "path": "/home/higgs/turntable-vton-bench/third_party/LHM/pretrained_models/arcface_resnet18.pth",
+        "bytes": 102585335
+      },
+      {
+        "path": "/home/higgs/turntable-vton-bench/third_party/LHM/pretrained_models/dense_sample_points/1_40000.ply",
+        "bytes": 480119
+      },
+      {
+        "path": "/home/higgs/turntable-vton-bench/third_party/LHM/pretrained_models/gagatracker/vgghead/vgg_heads_l.trcd",
+        "bytes": 417153502
+      },
+      {
+        "path": "/home/higgs/turntable-vton-bench/third_party/LHM/pretrained_models/human_model_files/flame/2019/generic_model.pkl",
+        "bytes": 53023716
+      },
+      {
+        "path": "/home/higgs/turntable-vton-bench/third_party/LHM/pretrained_models/human_model_files/flame/FLAME_NEUTRAL.pkl",
+        "bytes": 53023716
+      },
+      {
+        "path": "/home/higgs/turntable-vton-bench/third_party/LHM/pretrained_models/human_model_files/flame/flame_static_embedding.pkl",
+        "bytes": 4380
+      },
+      {
+        "path": "/home/higgs/turntable-vton-bench/third_party/LHM/pretrained_models/human_model_files/pose_estimate/multiHMR_896_L.pt",
+        "bytes": 1286462544
+      },
+      {
+        "path": "/home/higgs/turntable-vton-bench/third_party/LHM/pretrained_models/human_model_files/smpl_mean_params.npz",
+        "bytes": 1310
+      },
+      {
+        "path": "/home/higgs/turntable-vton-bench/third_party/LHM/pretrained_models/human_model_files/smplx/MANO_SMPLX_vertex_ids.pkl",
+        "bytes": 13535
+      },
+      {
+        "path": "/home/higgs/turntable-vton-bench/third_party/LHM/pretrained_models/human_model_files/smplx/SMPL-X__FLAME_vertex_ids.npy",
+        "bytes": 40312
+      },
+      {
+        "path": "/home/higgs/turntable-vton-bench/third_party/LHM/pretrained_models/human_model_files/smplx/SMPLX_FEMALE.npz",
+        "bytes": 108794146
+      },
+      {
+        "path": "/home/higgs/turntable-vton-bench/third_party/LHM/pretrained_models/human_model_files/smplx/SMPLX_MALE.npz",
+        "bytes": 108753445
+      },
+      {
+        "path": "/home/higgs/turntable-vton-bench/third_party/LHM/pretrained_models/human_model_files/smplx/SMPLX_NEUTRAL.npz",
+        "bytes": 108752058
+      },
+      {
+        "path": "/home/higgs/turntable-vton-bench/third_party/LHM/pretrained_models/sam2/sam2.1_hiera_large.pt",
+        "bytes": 898083611
+      },
+      {
+        "path": "/home/higgs/turntable-vton-bench/third_party/LHM/pretrained_models/sapiens/pretrained/checkpoints/sapiens_1b/sapiens_1b_epoch_173_torchscript.pt2",
+        "bytes": 4678593669
+      },
+      {
+        "path": "/home/higgs/turntable-vton-bench/third_party/LHM/pretrained_models/voxel_grid/human_prior_constrain.npz",
+        "bytes": 84064
+      },
+      {
+        "path": "/home/higgs/turntable-vton-bench/third_party/LHM/pretrained_models/voxel_grid/voxel_192.pth",
+        "bytes": 778568870
+      },
+      {
+        "path": "/home/higgs/turntable-vton-bench/third_party/lhm_weights/LHM-1B/model.safetensors",
+        "bytes": 6852462632
+      }
+    ]
+  },
+  "observed_defects": [
+    {
+      "scenario": "scenario_a_original",
+      "view": "front",
+      "defect": "Tee lettering keeps its position and size but is not legible.",
+      "cause": "40,000 Gaussians cannot resolve thin strokes; the 2D input is sharp."
+    },
+    {
+      "scenario": "all",
+      "view": "60-300 deg",
+      "defect": "Skirt colour bleeds over the top's back/side hem (clear on A and C at 120 and 240 deg, visible on B at 120 deg, slight on D).",
+      "cause": "Unseen-region prediction by LHM from one front photo."
+    },
+    {
+      "scenario": "all",
+      "view": "back and sides",
+      "defect": "Skirt pleats are lost and the skirt shows yellow blotches; hair is smoother than in front, with lighter patches at the nape.",
+      "cause": "Unseen-region prediction by LHM."
+    },
+    {
+      "scenario": "scenario_b_stripe",
+      "view": "all",
+      "defect": "Navy stripes render lighter and softer than the garment photo; sleeve stripes break up at some side angles.",
+      "cause": "Gaussian size versus stripe width; FASHN also merges two stripes near the lower hem in 2D."
+    },
+    {
+      "scenario": "all",
+      "view": "back",
+      "defect": "The garment back is predicted by LHM, not taken from the supplied back photo.",
+      "cause": "FASHN and LHM accept one front image; the back PNGs are not used in this track."
+    },
+    {
+      "scenario": "experiment",
+      "view": "front",
+      "defect": "80,000-Gaussian variant was rejected: slightly darker stripes, but the face changed and inference took about twice as long.",
+      "cause": "LHM-1B was trained with 40,000 query points."
+    }
+  ],
+  "visual_grade": null,
+  "visual_grade_note": "Not self-graded; independent grading by Neon."
+}

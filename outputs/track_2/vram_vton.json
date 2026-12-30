@@ -1,0 +1,22 @@
+{
+  "label": "track2_vton",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_time_sec": 39.14,
+  "peak_vram_own_mib": 7012,
+  "peak_vram_own_gb": 6.848,
+  "peak_vram_gpu_mib": 22106,
+  "peak_vram_gpu_gb": 21.588,
+  "residual_vram_own_mib": 0,
+  "residual_own_pids": [],
+  "own_before_mib": 0,
+  "foreign_peak_mib": 15074,
+  "foreign_after_mib": 15074,
+  "foreign_active": true,
+  "gpu_before_mib": 8853,
+  "gpu_after_mib": 15089,
+  "leftover_children_killed": false,
+  "poll_samples": 196,
+  "poll_errors": 0,
+  "gpu_lock_held": true
+}

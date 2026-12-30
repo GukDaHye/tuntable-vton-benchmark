@@ -1,0 +1,670 @@
+{
+  "model_load_sec": 27.437,
+  "pose_mode": "upright",
+  "points": 40000,
+  "views": 144,
+  "scenarios": {
+    "scenario_a_original": {
+      "preprocess_sec": 2.386,
+      "gaussian_inference_sec": 5.39,
+      "render_sec": 1.189,
+      "encode_and_png_sec": 2.145,
+      "ply_save_sec": 0.048,
+      "total_sec": 11.174,
+      "gaussians": 40000,
+      "ply_bytes": 2720415
+    },
+    "scenario_b_stripe": {
+      "preprocess_sec": 9.183,
+      "gaussian_inference_sec": 14.206,
+      "render_sec": 0.661,
+      "encode_and_png_sec": 2.148,
+      "ply_save_sec": 0.047,
+      "total_sec": 26.244,
+      "gaussians": 40000,
+      "ply_bytes": 2720415
+    },
+    "scenario_c_sweatshirt": {
+      "preprocess_sec": 0.502,
+      "gaussian_inference_sec": 6.261,
+      "render_sec": 0.666,
+      "encode_and_png_sec": 2.135,
+      "ply_save_sec": 0.047,
+      "total_sec": 9.611,
+      "gaussians": 40000,
+      "ply_bytes": 2720415
+    },
+    "scenario_d_cardigan": {
+      "preprocess_sec": 0.487,
+      "gaussian_inference_sec": 6.256,
+      "render_sec": 0.672,
+      "encode_and_png_sec": 2.113,
+      "ply_save_sec": 0.048,
+      "total_sec": 9.576,
+      "gaussians": 40000,
+      "ply_bytes": 2720415
+    }
+  },
+  "body_estimation_sec": 0.464,
+  "betas": [
+    0.1734,
+    -0.8939,
+    -0.3159,
+    0.2704,
+    -0.0419,
+    0.2162,
+    0.0643,
+    0.2607,
+    0.1279,
+    0.0688
+  ],
+  "rotvec": [
+    [
+      -3.1018,
+      -0.008,
+      0.0075
+    ],
+    [
+      0.0336,
+      -0.0058,
+      -0.021
+    ],
+    [
+      0.0361,
+      0.0055,
+      0.0189
+    ],
+    [
+      0.1338,
+      0.0025,
+      -0.0017
+    ],
+    [
+      0.0371,
+      -0.0632,
+      -0.0197
+    ],
+    [
+      0.0584,
+      0.0765,
+      0.0263
+    ],
+    [
+      0.0093,
+      0.0001,
+      0.0013
+    ],
+    [
+      -0.1896,
+      0.0823,
+      -0.0368
+    ],
+    [
+      -0.1989,
+      -0.0894,
+      0.0172
+    ],
+    [
+      -0.0009,
+      -0.0035,
+      0.0011
+    ],
+    [
+      0.0013,
+      -0.0022,
+      -0.0002
+    ],
+    [
+      0.0059,
+      0.0002,
+      0.0055
+    ],
+    [
+      0.0696,
+      0.0014,
+      -0.0041
+    ],
+    [
+      0.0459,
+      -0.0072,
+      -0.2375
+    ],
+    [
+      0.0453,
+      -0.0181,
+      0.235
+    ],
+    [
+      0.1293,
+      -0.0139,
+      0.0051
+    ],
+    [
+      0.2038,
+      -0.2325,
+      -1.0727
+    ],
+    [
+      0.1961,
+      0.2176,
+      1.093
+    ],
+    [
+      0.1836,
+      -0.4261,
+      0.033
+    ],
+    [
+      0.1758,
+      0.4181,
+      -0.0544
+    ],
+    [
+      -0.09,
+      0.025,
+      0.147
+    ],
+    [
+      -0.1363,
+      -0.0281,
+      -0.1343
+    ],
+    [
+      0.0198,
+      0.2103,
+      -0.4996
+    ],
+    [
+      0.1437,
+      -0.0854,
+      -0.7117
+    ],
+    [
+      -0.0732,
+      -0.1192,
+      -0.1726
+    ],
+    [
+      -0.2088,
+      0.077,
+      -0.8386
+    ],
+    [
+      -0.0924,
+      0.0331,
+      -0.5793
+    ],
+    [
+      -0.0197,
+      -0.1315,
+      -0.361
+    ],
+    [
+      -0.5499,
+      -0.4795,
+      -0.5009
+    ],
+    [
+      -0.189,
+      -0.0243,
+      -0.4455
+    ],
+    [
+      -0.3636,
+      -0.0266,
+      -0.1573
+    ],
+    [
+      -0.1658,
+      -0.2105,
+      -0.722
+    ],
+    [
+      -0.3211,
+      -0.0704,
+      -0.6199
+    ],
+    [
+      -0.2207,
+      -0.1343,
+      -0.3508
+    ],
+    [
+      0.7732,
+      0.4372,
+      -0.0455
+    ],
+    [
+      -0.5023,
+      -0.0018,
+      -0.0832
+    ],
+    [
+      0.6178,
+      0.1068,
+      -0.1646
+    ],
+    [
+      0.0122,
+      -0.2306,
+      0.5076
+    ],
+    [
+      0.147,
+      0.087,
+      0.7017
+    ],
+    [
+      -0.057,
+      0.1421,
+      0.206
+    ],
+    [
+      -0.2422,
+      -0.0584,
+      0.8641
+    ],
+    [
+      -0.0926,
+      -0.0323,
+      0.6055
+    ],
+    [
+      -0.028,
+      0.1336,
+      0.3739
+    ],
+    [
+      -0.696,
+      0.4774,
+      0.5803
+    ],
+    [
+      -0.1038,
+      0.0203,
+      0.4268
+    ],
+    [
+      -0.3678,
+      0.0238,
+      0.1357
+    ],
+    [
+      -0.2074,
+      0.2216,
+      0.8027
+    ],
+    [
+      -0.3478,
+      0.093,
+      0.5759
+    ],
+    [
+      -0.211,
+      0.1199,
+      0.375
+    ],
+    [
+      0.801,
+      -0.4724,
+      0.0301
+    ],
+    [
+      -0.503,
+      0.0107,
+      0.0861
+    ],
+    [
+      0.6191,
+      -0.1346,
+      0.1646
+    ],
+    [
+      0.003,
+      0.0001,
+      0.0073
+    ]
+  ],
+  "camera": {
+    "center": [
+      -0.004601582884788513,
+      -0.4625241756439209,
+      -0.00850711390376091
+    ],
+    "cam_y": -0.07139202356338514,
+    "focal": 3510.1909746404817,
+    "cy": 409.0880000000001,
+    "dist": 6.0,
+    "subject_height_m": 1.7940904200077057
+  },
+  "torch_peak_alloc_gb": 17.501,
+  "files_loaded": [
+    {
+      "path": "/home/higgs/turntable-vton-bench/cache/torch/hub/checkpoints/dinov2_vitl14_reg4_pretrain.pth",
+      "bytes": 1217607321
+    },
+    {
+      "path": "/home/higgs/turntable-vton-bench/envs/track2/lib/python3.10/site-packages/gfpgan/weights/GFPGANv1.3.pth",
+      "bytes": 348632874
+    },
+    {
+      "path": "/home/higgs/turntable-vton-bench/third_party/LHM/gfpgan/weights/detection_Resnet50_Final.pth",
+      "bytes": 109497761
+    },
+    {
+      "path": "/home/higgs/turntable-vton-bench/third_party/LHM/gfpgan/weights/parsing_parsenet.pth",
+      "bytes": 85331193
+    },
+    {
+      "path": "/home/higgs/turntable-vton-bench/third_party/LHM/pretrained_models/BiRefNet-general-epoch_244.pth",
+      "bytes": 885082437
+    },
+    {
+      "path": "/home/higgs/turntable-vton-bench/third_party/LHM/pretrained_models/RealESRGAN_x4plus.pth",
+      "bytes": 67040989
+    },
+    {
+      "path": "/home/higgs/turntable-vton-bench/third_party/LHM/pretrained_models/arcface_resnet18.pth",
+      "bytes": 102585335
+    },
+    {
+      "path": "/home/higgs/turntable-vton-bench/third_party/LHM/pretrained_models/dense_sample_points/1_40000.ply",
+      "bytes": 480119
+    },
+    {
+      "path": "/home/higgs/turntable-vton-bench/third_party/LHM/pretrained_models/gagatracker/vgghead/vgg_heads_l.trcd",
+      "bytes": 417153502
+    },
+    {
+      "path": "/home/higgs/turntable-vton-bench/third_party/LHM/pretrained_models/human_model_files/flame/2019/generic_model.pkl",
+      "bytes": 53023716
+    },
+    {
+      "path": "/home/higgs/turntable-vton-bench/third_party/LHM/pretrained_models/human_model_files/flame/FLAME_NEUTRAL.pkl",
+      "bytes": 53023716
+    },
+    {
+      "path": "/home/higgs/turntable-vton-bench/third_party/LHM/pretrained_models/human_model_files/flame/flame_static_embedding.pkl",
+      "bytes": 4380
+    },
+    {
+      "path": "/home/higgs/turntable-vton-bench/third_party/LHM/pretrained_models/human_model_files/pose_estimate/multiHMR_896_L.pt",
+      "bytes": 1286462544
+    },
+    {
+      "path": "/home/higgs/turntable-vton-bench/third_party/LHM/pretrained_models/human_model_files/smpl_mean_params.npz",
+      "bytes": 1310
+    },
+    {
+      "path": "/home/higgs/turntable-vton-bench/third_party/LHM/pretrained_models/human_model_files/smplx/MANO_SMPLX_vertex_ids.pkl",
+      "bytes": 13535
+    },
+    {
+      "path": "/home/higgs/turntable-vton-bench/third_party/LHM/pretrained_models/human_model_files/smplx/SMPL-X__FLAME_vertex_ids.npy",
+      "bytes": 40312
+    },
+    {
+      "path": "/home/higgs/turntable-vton-bench/third_party/LHM/pretrained_models/human_model_files/smplx/SMPLX_FEMALE.npz",
+      "bytes": 108794146
+    },
+    {
+      "path": "/home/higgs/turntable-vton-bench/third_party/LHM/pretrained_models/human_model_files/smplx/SMPLX_MALE.npz",
+      "bytes": 108753445
+    },
+    {
+      "path": "/home/higgs/turntable-vton-bench/third_party/LHM/pretrained_models/human_model_files/smplx/SMPLX_NEUTRAL.npz",
+      "bytes": 108752058
+    },
+    {
+      "path": "/home/higgs/turntable-vton-bench/third_party/LHM/pretrained_models/sam2/sam2.1_hiera_large.pt",
+      "bytes": 898083611
+    },
+    {
+      "path": "/home/higgs/turntable-vton-bench/third_party/LHM/pretrained_models/sapiens/pretrained/checkpoints/sapiens_1b/sapiens_1b_epoch_173_torchscript.pt2",
+      "bytes": 4678593669
+    },
+    {
+      "path": "/home/higgs/turntable-vton-bench/third_party/LHM/pretrained_models/voxel_grid/human_prior_constrain.npz",
+      "bytes": 84064
+    },
+    {
+      "path": "/home/higgs/turntable-vton-bench/third_party/LHM/pretrained_models/voxel_grid/voxel_192.pth",
+      "bytes": 778568870
+    },
+    {
+      "path": "/home/higgs/turntable-vton-bench/third_party/lhm_weights/LHM-1B/model.safetensors",
+      "bytes": 6852462632
+    }
+  ],
+  "python_modules": [
+    "LHM",
+    "PIL",
+    "abc",
+    "accelerate",
+    "antlr4",
+    "argparse",
+    "array",
+    "ast",
+    "asyncio",
+    "atexit",
+    "audit_utils",
+    "backports",
+    "base64",
+    "basicsr",
+    "bcrypt",
+    "bdb",
+    "binascii",
+    "bisect",
+    "blocks",
+    "boto3",
+    "botocore",
+    "builtins",
+    "bz2",
+    "cProfile",
+    "calendar",
+    "certifi",
+    "cffi",
+    "charset_normalizer",
+    "chumpy",
+    "cmath",
+    "cmd",
+    "code",
+    "codecs",
+    "codeop",
+    "collections",
+    "colorsys",
+    "concurrent",
+    "configparser",
+    "contextlib",
+    "contextvars",
+    "copy",
+    "copyreg",
+    "cryptography",
+    "csv",
+    "ctypes",
+    "cv2",
+    "cycler",
+    "cython_runtime",
+    "dataclasses",
+    "datetime",
+    "dateutil",
+    "decimal",
+    "decord",
+    "diff_gaussian_rasterization",
+    "difflib",
+    "diffusers",
+    "dinov2",
+    "dis",
+    "distutils",
+    "einops",
+    "email",
+    "encodings",
+    "engine",
+    "enum",
+    "errno",
+    "facexlib",
+    "fcntl",
+    "filelock",
+    "fnmatch",
+    "fractions",
+    "functools",
+    "functorch",
+    "gc",
+    "genericpath",
+    "getopt",
+    "getpass",
+    "gettext",
+    "gfpgan",
+    "glob",
+    "grp",
+    "gsplat",
+    "gzip",
+    "hashlib",
+    "heapq",
+    "hmac",
+    "html",
+    "http",
+    "huggingface_hub",
+    "hydra",
+    "idna",
+    "imageio",
+    "importlib",
+    "inspect",
+    "io",
+    "iopath",
+    "ipaddress",
+    "itertools",
+    "jaraco",
+    "jaxtyping",
+    "jinja2",
+    "jmespath",
+    "json",
+    "keyword",
+    "kiwisolver",
+    "kornia",
+    "kornia_rs",
+    "linecache",
+    "locale",
+    "logging",
+    "lzma",
+    "markupsafe",
+    "marshal",
+    "math",
+    "matplotlib",
+    "mimetypes",
+    "mmap",
+    "modelscope",
+    "modelscope_hub",
+    "modulefinder",
+    "more_itertools",
+    "mpl_toolkits",
+    "mpmath",
+    "multiprocessing",
+    "networkx",
+    "ntpath",
+    "numbers",
+    "numpy",
+    "nvidia",
+    "omegaconf",
+    "opcode",
+    "operator",
+    "os",
+    "packaging",
+    "pathlib",
+    "pdb",
+    "pickle",
+    "pickletools",
+    "pkgutil",
+    "platform",
+    "plyfile",
+    "portalocker",
+    "pose_utils",
+    "posix",
+    "posixpath",
+    "pprint",
+    "profile",
+    "pstats",
+    "psutil",
+    "pwd",
+    "pydoc",
+    "pyexpat",
+    "pyparsing",
+    "pytorch3d",
+    "queue",
+    "quopri",
+    "random",
+    "re",
+    "reprlib",
+    "requests",
+    "resource",
+    "rich",
+    "roma",
+    "runpy",
+    "s3transfer",
+    "safetensors",
+    "sam2",
+    "scipy",
+    "secrets",
+    "select",
+    "selectors",
+    "setuptools",
+    "shlex",
+    "shutil",
+    "signal",
+    "site",
+    "six",
+    "smplx",
+    "socket",
+    "socketserver",
+    "sqlite3",
+    "sre_compile",
+    "sre_constants",
+    "sre_parse",
+    "ssl",
+    "stat",
+    "string",
+    "stringprep",
+    "struct",
+    "subprocess",
+    "sympy",
+    "sys",
+    "sysconfig",
+    "tarfile",
+    "tempfile",
+    "termios",
+    "textwrap",
+    "threading",
+    "time",
+    "timeit",
+    "timm",
+    "token",
+    "tokenize",
+    "torch",
+    "torchgen",
+    "torchvision",
+    "tqdm",
+    "traceback",
+    "transformers",
+    "trimesh",
+    "triton",
+    "typeguard",
+    "types",
+    "typing",
+    "typing_extensions",
+    "unicodedata",
+    "unittest",
+    "urllib",
+    "urllib3",
+    "uu",
+    "uuid",
+    "warnings",
+    "weakref",
+    "xformers",
+    "xml",
+    "yaml",
+    "zipfile",
+    "zipimport",
+    "zlib",
+    "zoneinfo"
+  ]
+}

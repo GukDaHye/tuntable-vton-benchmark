@@ -1,0 +1,22 @@
+{
+  "label": "track2_lhm",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_time_sec": 86.66,
+  "peak_vram_own_mib": 21526,
+  "peak_vram_own_gb": 21.021,
+  "peak_vram_gpu_mib": 29189,
+  "peak_vram_gpu_gb": 28.505,
+  "residual_vram_own_mib": 0,
+  "residual_own_pids": [],
+  "own_before_mib": 0,
+  "foreign_peak_mib": 7648,
+  "foreign_after_mib": 7648,
+  "foreign_active": true,
+  "gpu_before_mib": 7311,
+  "gpu_after_mib": 7657,
+  "leftover_children_killed": false,
+  "poll_samples": 433,
+  "poll_errors": 0,
+  "gpu_lock_held": true
+}

@@ -1,0 +1,85 @@
+{
+  "model_load_sec": 10.862,
+  "steps": 50,
+  "guidance_scale": 1.5,
+  "seed": 42,
+  "segmentation_free": true,
+  "category": "tops",
+  "garment_photo_type": "flat-lay",
+  "person_size": [
+    832,
+    1248
+  ],
+  "swaps": {
+    "scenario_b_stripe": {
+      "vton_sec": 10.046,
+      "garment": "stripe_longsleeve_front_clean.png",
+      "native_size": [
+        576,
+        864
+      ],
+      "size": [
+        832,
+        1248
+      ],
+      "path": "scenario_b_stripe.png",
+      "vton_rows": [
+        298,
+        737
+      ]
+    },
+    "scenario_c_sweatshirt": {
+      "vton_sec": 8.041,
+      "garment": "sweatshirt_charcoal_front_clean.png",
+      "native_size": [
+        576,
+        864
+      ],
+      "size": [
+        832,
+        1248
+      ],
+      "path": "scenario_c_sweatshirt.png",
+      "vton_rows": [
+        294,
+        740
+      ]
+    },
+    "scenario_d_cardigan": {
+      "vton_sec": 8.393,
+      "garment": "cardigan_burgundy_front_clean.png",
+      "native_size": [
+        576,
+        864
+      ],
+      "size": [
+        832,
+        1248
+      ],
+      "path": "scenario_d_cardigan.png",
+      "vton_rows": [
+        284,
+        739
+      ]
+    }
+  },
+  "torch_peak_alloc_gb": 3.64,
+  "files_loaded": [
+    {
+      "path": "/home/higgs/turntable-vton-bench/cache/hf/hub/models--fashn-ai--fashn-human-parser/snapshots/1f80c34dbab321c5730dda5c3fea279fd3e97498/model.safetensors",
+      "bytes": 256146352
+    },
+    {
+      "path": "/home/higgs/turntable-vton-bench/third_party/fashn_weights/dwpose/dw-ll_ucoco_384.onnx",
+      "bytes": 134399116
+    },
+    {
+      "path": "/home/higgs/turntable-vton-bench/third_party/fashn_weights/dwpose/yolox_l.onnx",
+      "bytes": 216746733
+    },
+    {
+      "path": "/home/higgs/turntable-vton-bench/third_party/fashn_weights/model.safetensors",
+      "bytes": 1943668048
+    }
+  ]
+}
