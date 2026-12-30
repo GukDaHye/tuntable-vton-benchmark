@@ -1,0 +1,57 @@
+{
+ "distill": true,
+ "jobs": [
+  {
+   "name": "A_turn_s0",
+   "image": "assets/preprocessed/user_fullbody_clean_720x1280.png",
+   "scenario": "scenario_a_original",
+   "seed": 0
+  },
+  {
+   "name": "A_turn_s1",
+   "image": "assets/preprocessed/user_fullbody_clean_720x1280.png",
+   "scenario": "scenario_a_original",
+   "seed": 1
+  },
+  {
+   "name": "A_turn_s2",
+   "image": "assets/preprocessed/user_fullbody_clean_720x1280.png",
+   "scenario": "scenario_a_original",
+   "seed": 2
+  },
+  {
+   "name": "A_loop_s0",
+   "image": "assets/preprocessed/user_fullbody_clean_720x1280.png",
+   "last": "assets/preprocessed/user_fullbody_clean_720x1280.png",
+   "scenario": "scenario_a_original",
+   "seed": 0
+  },
+  {
+   "name": "A_loop_s1",
+   "image": "assets/preprocessed/user_fullbody_clean_720x1280.png",
+   "last": "assets/preprocessed/user_fullbody_clean_720x1280.png",
+   "scenario": "scenario_a_original",
+   "seed": 1
+  },
+  {
+   "name": "A_loop_s2",
+   "image": "assets/preprocessed/user_fullbody_clean_720x1280.png",
+   "last": "assets/preprocessed/user_fullbody_clean_720x1280.png",
+   "scenario": "scenario_a_original",
+   "seed": 2
+  },
+  {
+   "name": "D_turn_s0",
+   "image": "outputs/track_1/dev/vton/scenario_d_cardigan_s42_720x1280.png",
+   "scenario": "scenario_d_cardigan",
+   "seed": 0
+  },
+  {
+   "name": "D_loop_s0",
+   "image": "outputs/track_1/dev/vton/scenario_d_cardigan_s42_720x1280.png",
+   "last": "outputs/track_1/dev/vton/scenario_d_cardigan_s42_720x1280.png",
+   "scenario": "scenario_d_cardigan",
+   "seed": 0
+  }
+ ]
+}

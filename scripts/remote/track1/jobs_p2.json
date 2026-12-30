@@ -1,0 +1,26 @@
+{
+ "distill": true,
+ "jobs": [
+  {
+   "name": "B_loop_s0",
+   "image": "outputs/track_1/dev/vton/scenario_b_stripe_s5_720x1280.png",
+   "last": "outputs/track_1/dev/vton/scenario_b_stripe_s5_720x1280.png",
+   "scenario": "scenario_b_stripe",
+   "seed": 0
+  },
+  {
+   "name": "C_loop_s0",
+   "image": "outputs/track_1/dev/vton/scenario_c_sweatshirt_s42_720x1280.png",
+   "last": "outputs/track_1/dev/vton/scenario_c_sweatshirt_s42_720x1280.png",
+   "scenario": "scenario_c_sweatshirt",
+   "seed": 0
+  },
+  {
+   "name": "D_loop_s0",
+   "image": "outputs/track_1/dev/vton/scenario_d_cardigan_s42_720x1280.png",
+   "last": "outputs/track_1/dev/vton/scenario_d_cardigan_s42_720x1280.png",
+   "scenario": "scenario_d_cardigan",
+   "seed": 0
+  }
+ ]
+}
