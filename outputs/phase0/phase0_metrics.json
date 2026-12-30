@@ -1,0 +1,99 @@
+{
+  "sam2_model": "facebook/sam2.1-hiera-large",
+  "sam2_license": "Apache-2.0",
+  "sam2_backend": "transformers",
+  "sam2_load_sec": 2.545,
+  "user_raw_shape": [
+    1248,
+    832
+  ],
+  "user_clean_shape": [
+    1248,
+    832
+  ],
+  "user_720x1280_shape": [
+    1280,
+    720
+  ],
+  "garments": [
+    {
+      "garment_id": "garment_1_stripe_longsleeve",
+      "side": "front",
+      "source": "assets/samples/tee_lettering_front.png",
+      "shape": [
+        2240,
+        1790
+      ],
+      "mask_area_pct": 35.88,
+      "watermark_zone_overlap_before_guard": 0,
+      "watermark_zone_overlap_final": 0,
+      "sam2_infer_sec": 0.456
+    },
+    {
+      "garment_id": "garment_1_stripe_longsleeve",
+      "side": "back",
+      "source": "assets/samples/tee_lettering_back.png",
+      "shape": [
+        2240,
+        1790
+      ],
+      "mask_area_pct": 35.83,
+      "watermark_zone_overlap_before_guard": 0,
+      "watermark_zone_overlap_final": 0,
+      "sam2_infer_sec": 0.222
+    },
+    {
+      "garment_id": "garment_2_charcoal_sweatshirt",
+      "side": "front",
+      "source": "assets/samples/sweatshirt_charcoal_front.png",
+      "shape": [
+        2240,
+        1790
+      ],
+      "mask_area_pct": 35.16,
+      "watermark_zone_overlap_before_guard": 0,
+      "watermark_zone_overlap_final": 0,
+      "sam2_infer_sec": 0.601
+    },
+    {
+      "garment_id": "garment_2_charcoal_sweatshirt",
+      "side": "back",
+      "source": "assets/samples/sweatshirt_charcoal_back.png",
+      "shape": [
+        2240,
+        1790
+      ],
+      "mask_area_pct": 35.19,
+      "watermark_zone_overlap_before_guard": 0,
+      "watermark_zone_overlap_final": 0,
+      "sam2_infer_sec": 0.738
+    },
+    {
+      "garment_id": "garment_3_burgundy_cardigan",
+      "side": "front",
+      "source": "assets/samples/cardigan_burgundy_front.png",
+      "shape": [
+        2240,
+        1790
+      ],
+      "mask_area_pct": 34.96,
+      "watermark_zone_overlap_before_guard": 0,
+      "watermark_zone_overlap_final": 0,
+      "sam2_infer_sec": 0.271
+    },
+    {
+      "garment_id": "garment_3_burgundy_cardigan",
+      "side": "back",
+      "source": "assets/samples/cardigan_burgundy_back.png",
+      "shape": [
+        2240,
+        1790
+      ],
+      "mask_area_pct": 35.01,
+      "watermark_zone_overlap_before_guard": 0,
+      "watermark_zone_overlap_final": 0,
+      "sam2_infer_sec": 0.236
+    }
+  ],
+  "verification_sheet": "outputs/phase0/preprocess_verification_sheet.png"
+}

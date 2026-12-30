@@ -1,0 +1,22 @@
+{
+  "label": "phase0_sam2",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_time_sec": 19.94,
+  "peak_vram_own_mib": 2392,
+  "peak_vram_own_gb": 2.336,
+  "peak_vram_gpu_mib": 28440,
+  "peak_vram_gpu_gb": 27.773,
+  "residual_vram_own_mib": 0,
+  "residual_own_pids": [],
+  "own_before_mib": 0,
+  "foreign_peak_mib": 26028,
+  "foreign_after_mib": 30282,
+  "foreign_active": true,
+  "gpu_before_mib": 26043,
+  "gpu_after_mib": 30297,
+  "leftover_children_killed": false,
+  "poll_samples": 100,
+  "poll_errors": 0,
+  "gpu_lock_held": true
+}

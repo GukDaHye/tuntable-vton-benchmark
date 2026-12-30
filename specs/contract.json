@@ -1,0 +1,146 @@
+{
+  "project": "turntable-vton-benchmark",
+  "version": "1.0",
+  "remote_host": "higgs@172.30.1.212",
+  "remote_root": "/home/higgs/turntable-vton-bench",
+  "gpu_lock": "/tmp/gpu_turntable.lock",
+  "remote_auto_cleanup": false,
+  "read_only_reference_repo": "/Users/dahye/orca/projects/avatar-realism-benchmark",
+  "inputs": {
+    "user_fullbody_raw": "assets/samples/user_fullbody.jpg",
+    "user_fullbody_clean": "assets/preprocessed/user_fullbody_clean.png",
+    "user_fullbody_clean_720x1280": "assets/preprocessed/user_fullbody_clean_720x1280.png",
+    "garments": [
+      {
+        "id": "garment_1_stripe_longsleeve",
+        "scenario_id": "scenario_b_stripe",
+        "display_name_ko": "스트라이프 긴팔",
+        "display_name_en": "Navy/Cream Striped Longsleeve",
+        "category": "tops",
+        "fabric_type": "cotton_jersey_longsleeve",
+        "source_front": "assets/samples/tee_lettering_front.png",
+        "source_back": "assets/samples/tee_lettering_back.png",
+        "clean_front": "assets/preprocessed/garments/stripe_longsleeve_front_clean.png",
+        "clean_back": "assets/preprocessed/garments/stripe_longsleeve_back_clean.png",
+        "rgba_front": "assets/preprocessed/garments/stripe_longsleeve_front_rgba.png",
+        "rgba_back": "assets/preprocessed/garments/stripe_longsleeve_back_rgba.png",
+        "mask_front": "assets/preprocessed/garments/stripe_longsleeve_front_mask.png",
+        "mask_back": "assets/preprocessed/garments/stripe_longsleeve_back_mask.png",
+        "key_checks": [
+          "zero_original_lettering_bleed",
+          "short_to_long_sleeve_transition",
+          "horizontal_stripe_continuity_across_angles_and_side_seams"
+        ]
+      },
+      {
+        "id": "garment_2_charcoal_sweatshirt",
+        "scenario_id": "scenario_c_sweatshirt",
+        "display_name_ko": "차콜 맨투맨",
+        "display_name_en": "Charcoal Oversized Sweatshirt",
+        "category": "tops",
+        "fabric_type": "heavy_fleece_sweatshirt_oversized",
+        "source_front": "assets/samples/sweatshirt_charcoal_front.png",
+        "source_back": "assets/samples/sweatshirt_charcoal_back.png",
+        "clean_front": "assets/preprocessed/garments/sweatshirt_charcoal_front_clean.png",
+        "clean_back": "assets/preprocessed/garments/sweatshirt_charcoal_back_clean.png",
+        "rgba_front": "assets/preprocessed/garments/sweatshirt_charcoal_front_rgba.png",
+        "rgba_back": "assets/preprocessed/garments/sweatshirt_charcoal_back_rgba.png",
+        "mask_front": "assets/preprocessed/garments/sweatshirt_charcoal_front_mask.png",
+        "mask_back": "assets/preprocessed/garments/sweatshirt_charcoal_back_mask.png",
+        "key_checks": [
+          "zero_original_lettering_bleed",
+          "drop_shoulder_oversized_volume_and_folds",
+          "ribbed_collar_cuffs_hem_dark_charcoal_fidelity"
+        ]
+      },
+      {
+        "id": "garment_3_burgundy_cardigan",
+        "scenario_id": "scenario_d_cardigan",
+        "display_name_ko": "버건디 가디건",
+        "display_name_en": "Deep Burgundy Buttoned Knit Cardigan",
+        "category": "tops",
+        "fabric_type": "soft_knit_cardigan_buttoned",
+        "source_front": "assets/samples/cardigan_burgundy_front.png",
+        "source_back": "assets/samples/cardigan_burgundy_back.png",
+        "clean_front": "assets/preprocessed/garments/cardigan_burgundy_front_clean.png",
+        "clean_back": "assets/preprocessed/garments/cardigan_burgundy_back_clean.png",
+        "rgba_front": "assets/preprocessed/garments/cardigan_burgundy_front_rgba.png",
+        "rgba_back": "assets/preprocessed/garments/cardigan_burgundy_back_rgba.png",
+        "mask_front": "assets/preprocessed/garments/cardigan_burgundy_front_mask.png",
+        "mask_back": "assets/preprocessed/garments/cardigan_burgundy_back_mask.png",
+        "key_checks": [
+          "zero_original_lettering_bleed",
+          "front_8_buttons_preserved_as_standalone_top",
+          "back_plain_burgundy_knit_zero_button_bleed"
+        ]
+      }
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "scenario_a_original",
+      "label_ko": "원본",
+      "label_en": "Original Outfit",
+      "garment_id": null
+    },
+    {
+      "id": "scenario_b_stripe",
+      "label_ko": "스트라이프 긴팔",
+      "label_en": "Striped Longsleeve",
+      "garment_id": "garment_1_stripe_longsleeve"
+    },
+    {
+      "id": "scenario_c_sweatshirt",
+      "label_ko": "차콜 맨투맨",
+      "label_en": "Charcoal Sweatshirt",
+      "garment_id": "garment_2_charcoal_sweatshirt"
+    },
+    {
+      "id": "scenario_d_cardigan",
+      "label_ko": "버건디 가디건",
+      "label_en": "Burgundy Cardigan",
+      "garment_id": "garment_3_burgundy_cardigan"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "track_1",
+      "name": "Track 1: 2D VTON → Video (FASHN VTON v1.5 + Wan2.2)",
+      "worktree_name": "track-1-2d-video",
+      "primary_stack": ["FASHN VTON v1.5 (Apache-2.0)", "Wan2.2-I2V-A14B (Apache-2.0, 5B fallback)"],
+      "output_dir": "outputs/track_1"
+    },
+    {
+      "id": "track_2",
+      "name": "Track 2: 2D VTON → 3DGS → Video (FASHN VTON v1.5 + LHM)",
+      "worktree_name": "track-2-3dgs-lhm",
+      "primary_stack": ["FASHN VTON v1.5 (Apache-2.0)", "LHM 3DGS (Apache-2.0 code; audit priors/weights)"],
+      "output_dir": "outputs/track_2"
+    },
+    {
+      "id": "track_3",
+      "name": "Track 3: 2D → GNM 3D → Warp XPBD → Cycles 360°",
+      "worktree_name": "track-3-gnm-3d",
+      "primary_stack": ["GNM Head + Body (Apache-2.0)", "NVIDIA Warp XPBD (Apache-2.0)", "Blender Cycles CUDA ACES"],
+      "output_dir": "outputs/track_3"
+    }
+  ],
+  "unified_output_spec": {
+    "width": 720,
+    "height": 1280,
+    "background_hex": "#D8D6D0",
+    "turntable_frame_count": 36,
+    "strip_angles_deg": [0, 60, 120, 180, 240, 300],
+    "video_codec": "libx264",
+    "video_pix_fmt": "yuv420p",
+    "video_fps": 24,
+    "max_retries": 3
+  },
+  "viewer_spec": {
+    "output_dir": "deliverables/turntable_viewer",
+    "entry_html": "deliverables/turntable_viewer/index.html",
+    "frame_format": "webp",
+    "frames_per_scenario": 36,
+    "required_controls": ["track_selector", "garment_selector", "drag_scrub_360", "play_pause", "angle_readout", "metrics_badge"]
+  }
+}
