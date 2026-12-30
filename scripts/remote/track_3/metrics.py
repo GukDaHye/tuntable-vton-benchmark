@@ -58,6 +58,19 @@ m = {
     "output_spec": {"width": 720, "height": 1280, "frames_per_scenario": 36, "angle_step_deg": 10, "fps": 24, "view_transform": J(f"{O}/frames/scenario_a_original/render_info.json")["view_transform"], "cycles_device": "CUDA"},
     "avatar": {"head_fit": {k: v for k, v in J(f"{O}/build/gnm_head_params.json").items() if k in ("landmark_rmse_px", "landmark_weighted_rmse_px", "landmark_median_error_px", "landmark_p95_error_px", "landmark_count")} | {"px_unit": "pixels of the 5x enlarged face crop; divide by 5 for photo pixels"}, "body": {k: v for k, v in J(f"{O}/build/body.json").items() if k != "fit"},
                "priors_not_observed": ["body shape under the clothes and all body depths", "back and sides of the hair", "back of the skirt and shoes", "back of the white tee", "metric scale (stature clamped to the plausible range 1.55-1.68 m)"]},
+    "attempts": {"scenario_a_original": 1, "scenario_b_stripe": 1, "scenario_c_sweatshirt": 2, "scenario_d_cardigan": 1,
+                 "note": "Full 36-frame GPU renders. Attempt 2 of the sweatshirt fixed smeared shoulder texture, a cuff caught on the thumb and hem nicks; B and D were rendered again with the same final code. Avatar and A come from the first run."},
+    "observed_defects": [
+        "Scenario A: first frame took %.1f s (other scenarios 6-10 s); most likely one-time Cycles CUDA kernel preparation, included in scenario_a_render_sec" % J(f"{O}/frames/scenario_a_original/render_info.json")["frame_sec"][0],
+        "Hem and sleeve edges of the white tee stand out a little wider than in the photo (about 181 px against 165 px from the centre line at the sleeve hem)",
+        "Collars stand slightly away from the neck; a small dark gap is visible around 60 deg on the cardigan",
+        "Stripes form a V along the shoulder seam and meet the sleeve at an angle, as on a cut-and-sewn top; one sleeve panel had a tracking slip, contradicting pixels were filled with the yarn colour",
+        "Local cloth strain peaks of 176-417 % remain at single edges near armpit and neck (p95 is 8.6-15.4 %)",
+        "Sneaker collar edge is slightly wavy at the heel; shoes are plainer than in the photo",
+        "Hair is straighter than in the photo: fewer outward flicks at the ends",
+        "Skirt pleats are regular; the photo shows a wider flat front with pleats toward the sides",
+        "36 frames at 24 fps give a 1.5 s turn",
+        "sheet labels show a box instead of the long dash (font used by the shared sheet_utils.py)"],
     "scenarios": sc,
     "license_audit": {
         "components": [

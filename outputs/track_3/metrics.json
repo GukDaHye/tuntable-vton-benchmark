@@ -1,0 +1,516 @@
+{
+ "track": "track_3",
+ "name": "GNM Head + Body -> Warp XPBD -> Cycles 360",
+ "graded_by_builder": false,
+ "initial_avatar_sec": 169.54,
+ "initial_avatar_breakdown": {
+  "crop": 0.17,
+  "gnm_head_fit": 68.92,
+  "gnm_body_fit_pose_mount": 10.46,
+  "skin_hair_skirt_shoes_parallel": 13.28,
+  "avatar_total": 92.83,
+  "base_tee_build_and_drape": 76.71,
+  "note": "Scenario A turntable render is listed separately (scenario_a_render_sec)"
+ },
+ "scenario_a_render_sec": 369.56,
+ "warm_swap_sec": {
+  "scenario_b_stripe": 305.86,
+  "scenario_c_sweatshirt": 223.44,
+  "scenario_d_cardigan": 212.83
+ },
+ "warm_swap_sec_avg": 247.38,
+ "warm_swap_breakdown_avg": {
+  "garment_build_sec": 4.65,
+  "warp_xpbd_sec": 56.42,
+  "cycles_render_sec": 184.12,
+  "encode_strip_sec": 0.64,
+  "process_start_and_io_sec": 1.55
+ },
+ "cumulative": {
+  "three_garments_sec": 911.67,
+  "ten_garments_sec": 2643.31,
+  "measured_total_a_to_d_sec": 1281.23
+ },
+ "timing_note": "Wall-clock while other projects used the same GPU (foreign_active); waiting for the GPU lock is excluded.",
+ "peak_vram_own_gb": 4.477,
+ "peak_vram_gpu_gb": 19.232,
+ "residual_vram_own_mib": 0,
+ "foreign_active": true,
+ "vram_by_stage": {
+  "avatar": {
+   "wall_time_sec": 92.85,
+   "peak_vram_own_gb": 1.154,
+   "peak_vram_gpu_gb": 15.959,
+   "residual_vram_own_mib": 0,
+   "foreign_active": true,
+   "foreign_peak_mib": 15142,
+   "exit_code": 0
+  },
+  "tee": {
+   "wall_time_sec": 446.29,
+   "peak_vram_own_gb": 4.455,
+   "peak_vram_gpu_gb": 15.48,
+   "residual_vram_own_mib": 0,
+   "foreign_active": true,
+   "foreign_peak_mib": 15094,
+   "exit_code": 0
+  },
+  "stripe": {
+   "wall_time_sec": 305.88,
+   "peak_vram_own_gb": 4.473,
+   "peak_vram_gpu_gb": 19.23,
+   "residual_vram_own_mib": 0,
+   "foreign_active": true,
+   "foreign_peak_mib": 15594,
+   "exit_code": 0
+  },
+  "sweatshirt": {
+   "wall_time_sec": 223.46,
+   "peak_vram_own_gb": 4.477,
+   "peak_vram_gpu_gb": 19.232,
+   "residual_vram_own_mib": 0,
+   "foreign_active": true,
+   "foreign_peak_mib": 15092,
+   "exit_code": 0
+  },
+  "cardigan": {
+   "wall_time_sec": 212.85,
+   "peak_vram_own_gb": 4.475,
+   "peak_vram_gpu_gb": 11.249,
+   "residual_vram_own_mib": 0,
+   "foreign_active": true,
+   "foreign_peak_mib": 6922,
+   "exit_code": 0
+  }
+ },
+ "output_spec": {
+  "width": 720,
+  "height": 1280,
+  "frames_per_scenario": 36,
+  "angle_step_deg": 10,
+  "fps": 24,
+  "view_transform": "ACES 2.0",
+  "cycles_device": "CUDA"
+ },
+ "avatar": {
+  "head_fit": {
+   "landmark_count": 729,
+   "landmark_rmse_px": 1.816,
+   "landmark_weighted_rmse_px": 1.379,
+   "landmark_median_error_px": 0.882,
+   "landmark_p95_error_px": 3.341,
+   "px_unit": "pixels of the 5x enlarged face crop; divide by 5 for photo pixels"
+  },
+  "body": {
+   "stature_m": 1.55,
+   "mm_per_px": 1.5198090692124104,
+   "arm_abduction_deg": 9.0,
+   "leg": {
+    "leg": 8.97281812041032,
+    "pitch": 1.1675694590658534,
+    "knee": -2.018519576357751
+   },
+   "sec": 4.2
+  },
+  "priors_not_observed": [
+   "body shape under the clothes and all body depths",
+   "back and sides of the hair",
+   "back of the skirt and shoes",
+   "back of the white tee",
+   "metric scale (stature clamped to the plausible range 1.55-1.68 m)"
+  ]
+ },
+ "attempts": {
+  "scenario_a_original": 1,
+  "scenario_b_stripe": 1,
+  "scenario_c_sweatshirt": 2,
+  "scenario_d_cardigan": 1,
+  "note": "Full 36-frame GPU renders. Attempt 2 of the sweatshirt fixed smeared shoulder texture, a cuff caught on the thumb and hem nicks; B and D were rendered again with the same final code. Avatar and A come from the first run."
+ },
+ "observed_defects": [
+  "Scenario A: first frame took 204.6 s (other scenarios 6-10 s); most likely one-time Cycles CUDA kernel preparation, included in scenario_a_render_sec",
+  "Hem and sleeve edges of the white tee stand out a little wider than in the photo (about 181 px against 165 px from the centre line at the sleeve hem)",
+  "Collars stand slightly away from the neck; a small dark gap is visible around 60 deg on the cardigan",
+  "Stripes form a V along the shoulder seam and meet the sleeve at an angle, as on a cut-and-sewn top; one sleeve panel had a tracking slip, contradicting pixels were filled with the yarn colour",
+  "Local cloth strain peaks of 176-417 % remain at single edges near armpit and neck (p95 is 8.6-15.4 %)",
+  "Sneaker collar edge is slightly wavy at the heel; shoes are plainer than in the photo",
+  "Hair is straighter than in the photo: fewer outward flicks at the ends",
+  "Skirt pleats are regular; the photo shows a wider flat front with pleats toward the sides",
+  "36 frames at 24 fps give a 1.5 s turn",
+  "sheet labels show a box instead of the long dash (font used by the shared sheet_utils.py)"
+ ],
+ "scenarios": {
+  "scenario_a_original": {
+   "garment": "tee",
+   "mode": "photo_reconstruction",
+   "wall_sec": 446.27,
+   "garment_build_sec": 2.07,
+   "warp_xpbd_sec": 73.06,
+   "cycles_render_sec": 368.93,
+   "encode_strip_sec": 0.63,
+   "process_start_and_io_sec": 1.58,
+   "median_frame_sec": 4.74,
+   "samples_per_pixel_max": 128,
+   "vertices": 41326,
+   "clipping_pct_body": 0.0005,
+   "clipping_pct_skirt": 0.0,
+   "clipping_samples": 200000,
+   "clearance_mm_p5_p50_p95": [
+    3.8,
+    13.6,
+    55.0
+   ],
+   "side_seam_delta_e2000": {
+    "mean": 0.037,
+    "p95": 0.088
+   },
+   "strain_pct": {
+    "grain_p50_p95_p99_max": [
+     -0.02,
+     9.15,
+     28.3,
+     175.73
+    ],
+    "bias_p50_p95_p99_max": [
+     0.08,
+     6.05,
+     17.25,
+     151.63
+    ],
+    "all_p99": 25.68
+   },
+   "buttons_geometry": 0,
+   "fabric": {
+    "density": 0.18,
+    "bend": 2.2e-06,
+    "stretch": 5000.0,
+    "friction": 0.16,
+    "drag": 2.0
+   },
+   "material": {
+    "roughness": 0.86,
+    "sheen": 0.12,
+    "bump_m": 0.00035,
+    "thickness_m": 0.0009
+   },
+   "peak_vram_own_gb": 4.455,
+   "peak_vram_gpu_gb": 15.48,
+   "residual_vram_own_mib": 0,
+   "foreign_active": true,
+   "video": {
+    "path": "videos/scenario_a_original.mp4",
+    "codec": "h264",
+    "width": 720,
+    "height": 1280,
+    "pix_fmt": "yuv420p",
+    "fps": "24/1",
+    "frames": 36,
+    "duration_sec": 1.5,
+    "bytes": 392784
+   },
+   "frames": {
+    "count": 36,
+    "bytes_total": 29049999
+   }
+  },
+  "scenario_b_stripe": {
+   "garment": "stripe",
+   "mode": "mode2_front_back",
+   "wall_sec": 305.86,
+   "garment_build_sec": 6.36,
+   "warp_xpbd_sec": 69.21,
+   "cycles_render_sec": 228.05,
+   "encode_strip_sec": 0.63,
+   "process_start_and_io_sec": 1.61,
+   "median_frame_sec": 5.46,
+   "samples_per_pixel_max": 128,
+   "vertices": 53806,
+   "clipping_pct_body": 0.003,
+   "clipping_pct_skirt": 0.0,
+   "clipping_samples": 200000,
+   "clearance_mm_p5_p50_p95": [
+    3.4,
+    12.1,
+    48.2
+   ],
+   "side_seam_delta_e2000": {
+    "mean": 0.241,
+    "p95": 0.777
+   },
+   "strain_pct": {
+    "grain_p50_p95_p99_max": [
+     -0.04,
+     12.92,
+     34.31,
+     393.58
+    ],
+    "bias_p50_p95_p99_max": [
+     0.09,
+     8.47,
+     29.96,
+     190.92
+    ],
+    "all_p99": 33.25
+   },
+   "buttons_geometry": 0,
+   "fabric": {
+    "density": 0.21,
+    "bend": 3.5e-06,
+    "stretch": 5000.0,
+    "friction": 0.16,
+    "drag": 2.0
+   },
+   "material": {
+    "roughness": 0.84,
+    "sheen": 0.12,
+    "bump_m": 0.00035,
+    "thickness_m": 0.001
+   },
+   "peak_vram_own_gb": 4.473,
+   "peak_vram_gpu_gb": 19.23,
+   "residual_vram_own_mib": 0,
+   "foreign_active": true,
+   "video": {
+    "path": "videos/scenario_b_stripe.mp4",
+    "codec": "h264",
+    "width": 720,
+    "height": 1280,
+    "pix_fmt": "yuv420p",
+    "fps": "24/1",
+    "frames": 36,
+    "duration_sec": 1.5,
+    "bytes": 518957
+   },
+   "frames": {
+    "count": 36,
+    "bytes_total": 30668146
+   }
+  },
+  "scenario_c_sweatshirt": {
+   "garment": "sweatshirt",
+   "mode": "mode2_front_back",
+   "wall_sec": 223.44,
+   "garment_build_sec": 3.67,
+   "warp_xpbd_sec": 66.01,
+   "cycles_render_sec": 151.57,
+   "encode_strip_sec": 0.65,
+   "process_start_and_io_sec": 1.54,
+   "median_frame_sec": 3.9,
+   "samples_per_pixel_max": 128,
+   "vertices": 54638,
+   "clipping_pct_body": 0.0005,
+   "clipping_pct_skirt": 0.0,
+   "clipping_samples": 200000,
+   "clearance_mm_p5_p50_p95": [
+    4.1,
+    20.7,
+    66.3
+   ],
+   "side_seam_delta_e2000": {
+    "mean": 0.842,
+    "p95": 1.592
+   },
+   "strain_pct": {
+    "grain_p50_p95_p99_max": [
+     -0.21,
+     8.61,
+     30.63,
+     322.77
+    ],
+    "bias_p50_p95_p99_max": [
+     0.08,
+     4.35,
+     14.47,
+     202.08
+    ],
+    "all_p99": 28.17
+   },
+   "buttons_geometry": 0,
+   "fabric": {
+    "density": 0.34,
+    "bend": 2.6e-05,
+    "stretch": 6000.0,
+    "friction": 0.2,
+    "drag": 2.5
+   },
+   "material": {
+    "roughness": 0.88,
+    "sheen": 0.07,
+    "bump_m": 0.0006,
+    "thickness_m": 0.0022
+   },
+   "peak_vram_own_gb": 4.477,
+   "peak_vram_gpu_gb": 19.232,
+   "residual_vram_own_mib": 0,
+   "foreign_active": true,
+   "video": {
+    "path": "videos/scenario_c_sweatshirt.mp4",
+    "codec": "h264",
+    "width": 720,
+    "height": 1280,
+    "pix_fmt": "yuv420p",
+    "fps": "24/1",
+    "frames": 36,
+    "duration_sec": 1.5,
+    "bytes": 455474
+   },
+   "frames": {
+    "count": 36,
+    "bytes_total": 30703558
+   }
+  },
+  "scenario_d_cardigan": {
+   "garment": "cardigan",
+   "mode": "mode2_front_back",
+   "wall_sec": 212.83,
+   "garment_build_sec": 3.92,
+   "warp_xpbd_sec": 34.05,
+   "cycles_render_sec": 172.74,
+   "encode_strip_sec": 0.63,
+   "process_start_and_io_sec": 1.49,
+   "median_frame_sec": 3.98,
+   "samples_per_pixel_max": 128,
+   "vertices": 54638,
+   "clipping_pct_body": 0.0,
+   "clipping_pct_skirt": 0.0,
+   "clipping_samples": 200000,
+   "clearance_mm_p5_p50_p95": [
+    3.5,
+    12.2,
+    47.2
+   ],
+   "side_seam_delta_e2000": {
+    "mean": 0.668,
+    "p95": 1.213
+   },
+   "strain_pct": {
+    "grain_p50_p95_p99_max": [
+     -0.13,
+     15.42,
+     46.62,
+     417.18
+    ],
+    "bias_p50_p95_p99_max": [
+     0.1,
+     7.79,
+     30.17,
+     303.1
+    ],
+    "all_p99": 41.85
+   },
+   "buttons_geometry": 8,
+   "fabric": {
+    "density": 0.27,
+    "bend": 6e-06,
+    "stretch": 4000.0,
+    "friction": 0.2,
+    "drag": 2.2
+   },
+   "material": {
+    "roughness": 0.86,
+    "sheen": 0.07,
+    "bump_m": 0.0006,
+    "thickness_m": 0.0016
+   },
+   "peak_vram_own_gb": 4.475,
+   "peak_vram_gpu_gb": 11.249,
+   "residual_vram_own_mib": 0,
+   "foreign_active": true,
+   "video": {
+    "path": "videos/scenario_d_cardigan.mp4",
+    "codec": "h264",
+    "width": 720,
+    "height": 1280,
+    "pix_fmt": "yuv420p",
+    "fps": "24/1",
+    "frames": 36,
+    "duration_sec": 1.5,
+    "bytes": 416702
+   },
+   "frames": {
+    "count": 36,
+    "bytes_total": 29740118
+   }
+  }
+ },
+ "license_audit": {
+  "components": [
+   {
+    "name": "GNM Head/Body code (google/gnm)",
+    "use": "head fit, body model",
+    "code_license": "Apache-2.0",
+    "weights_license": null,
+    "commercial_ok": true
+   },
+   {
+    "name": "gnm-v4, glr-v4, gmr-v4 weights (Hugging Face google)",
+    "use": "body prior, landmark and mesh regressors",
+    "code_license": null,
+    "weights_license": "Apache-2.0",
+    "commercial_ok": true
+   },
+   {
+    "name": "NVIDIA Warp 1.20.1",
+    "use": "XPBD cloth, clipping test",
+    "code_license": "Apache-2.0",
+    "weights_license": null,
+    "commercial_ok": true
+   },
+   {
+    "name": "SAM 2.1 (Phase 0 masks)",
+    "use": "garment masks",
+    "code_license": "Apache-2.0",
+    "weights_license": "Apache-2.0",
+    "commercial_ok": true
+   },
+   {
+    "name": "Blender bpy 5.2.6 / Cycles",
+    "use": "separate render process",
+    "code_license": "GPL-3.0-or-later (runtime tool; images are not covered)",
+    "weights_license": null,
+    "commercial_ok": true,
+    "note": "scene.py imports bpy: distributing that script or bundling Blender follows the GPL"
+   },
+   {
+    "name": "FFmpeg 9.1 with libx264",
+    "use": "separate encoder process",
+    "code_license": "GPL-2.0-or-later build (runtime tool)",
+    "weights_license": null,
+    "commercial_ok": true,
+    "note": "H.264 patent licensing is separate from the code license"
+   },
+   {
+    "name": "JAX 0.12.2",
+    "use": "fit optimiser",
+    "code_license": "Apache-2.0",
+    "weights_license": null,
+    "commercial_ok": true
+   },
+   {
+    "name": "NVIDIA CUDA 12 runtime wheels",
+    "use": "GPU runtime of JAX",
+    "code_license": "NVIDIA proprietary EULA",
+    "weights_license": null,
+    "commercial_ok": true,
+    "note": "not open source; redistribution under the CUDA EULA"
+   },
+   {
+    "name": "NumPy, SciPy, scikit-image, OpenCV, Pillow",
+    "use": "geometry and image processing",
+    "code_license": "BSD-3-Clause / Apache-2.0 / MIT-CMU",
+    "weights_license": null,
+    "commercial_ok": true
+   },
+   {
+    "name": "Hair, skirt, socks, shoes, sewing patterns",
+    "use": "procedural geometry of this repo",
+    "code_license": "project code",
+    "weights_license": null,
+    "commercial_ok": true
+   }
+  ],
+  "non_commercial_components": [],
+  "smpl_family_used": false,
+  "gpl_linked_libraries": "none in the avatar, garment and cloth processes; bpy only in the render process"
+ }
+}
