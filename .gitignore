@@ -3,6 +3,14 @@ __pycache__/
 .DS_Store
 tmp/
 *.lock
-outputs/*/raw_frames/
-outputs/*/checkpoints/
 .env
+
+# Exclude heavy uncompressed raw frame dumps and intermediate dev/debug caches
+outputs/*/raw_frames/
+outputs/*/frames/
+outputs/*/checkpoints/
+outputs/*/dev/
+outputs/*/debug/
+outputs/*/ply/
+outputs/*/vton_2d/
+outputs/track_1/scenario_*.mp4

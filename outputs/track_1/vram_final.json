@@ -1,0 +1,22 @@
+{
+  "label": "t1_final",
+  "exit_code": 0,
+  "timed_out": false,
+  "wall_time_sec": 4362.41,
+  "peak_vram_own_mib": 97318,
+  "peak_vram_own_gb": 95.037,
+  "peak_vram_gpu_mib": 97327,
+  "peak_vram_gpu_gb": 95.046,
+  "residual_vram_own_mib": 0,
+  "residual_own_pids": [],
+  "own_before_mib": 0,
+  "foreign_peak_mib": 0,
+  "foreign_after_mib": 0,
+  "foreign_active": false,
+  "gpu_before_mib": 0,
+  "gpu_after_mib": 0,
+  "leftover_children_killed": false,
+  "poll_samples": 21800,
+  "poll_errors": 0,
+  "gpu_lock_held": true
+}
