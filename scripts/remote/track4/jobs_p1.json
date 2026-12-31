@@ -1,0 +1,6 @@
+[
+ {"name": "A_first_121_s0", "scenario": "scenario_a_original", "loop": false, "frames": 121},
+ {"name": "A_loop_121_s0", "scenario": "scenario_a_original", "loop": true, "frames": 121},
+ {"name": "A_first_81_s0", "scenario": "scenario_a_original", "loop": false, "frames": 81},
+ {"name": "A_loop_81_s0", "scenario": "scenario_a_original", "loop": true, "frames": 81}
+]

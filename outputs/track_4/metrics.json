@@ -1,0 +1,834 @@
+{
+  "track": "track_4",
+  "stack": "Shared FASHN VTON v1.5 -> Wan2.2-TI2V-5B",
+  "visual_grade": null,
+  "visual_grade_note": "Builder does not self-grade; Neon grades independently.",
+  "initial_avatar_sec": 140.5,
+  "initial_avatar_sec_including_shared_vton_load": 146.55,
+  "model_load_sec": {
+    "wan22_ti2v_5b": 3.75,
+    "shared_fashn_vton_phase0": 6.05,
+    "total_including_shared_vton": 9.8
+  },
+  "scenario_a_generation_sec": 136.75,
+  "wan_5b_gen_sec": {
+    "scenario_b_stripe": 135.86,
+    "scenario_c_sweatshirt": 135.94,
+    "scenario_d_cardigan": 136.1
+  },
+  "warm_swap_sec": {
+    "scenario_b_stripe": 142.0,
+    "scenario_c_sweatshirt": 141.21,
+    "scenario_d_cardigan": 141.4
+  },
+  "warm_swap_avg_sec": 141.54,
+  "warm_swap_breakdown": {
+    "scenario_b_stripe": {
+      "fashn_vton_sec": 6.14,
+      "wan_360_sec": 135.86
+    },
+    "scenario_c_sweatshirt": {
+      "fashn_vton_sec": 5.27,
+      "wan_360_sec": 135.94
+    },
+    "scenario_d_cardigan": {
+      "fashn_vton_sec": 5.3,
+      "wan_360_sec": 136.1
+    }
+  },
+  "cumulative_sec": {
+    "actual_a_to_d": 571.16,
+    "projected_3_garments": 571.17,
+    "projected_10_garments": 1561.95
+  },
+  "timing_note": "Weights already on local disk (page cache warm). FASHN times are the Phase 0 measurements in vton_shared/manifest.json, not re-run here. Cumulative values include the FASHN load. Timings exclude writing files, 36-frame extraction, time reversal and sheets, as in Track 1.",
+  "peak_vram_own_gb": 54.266,
+  "peak_vram_gpu_gb": 54.274,
+  "residual_vram_own_mib": 0,
+  "foreign_active": false,
+  "foreign_peak_mib": 0,
+  "wall_time_sec": 573.46,
+  "gpu_lock_held": true,
+  "gpu_before_mib": 0,
+  "gpu_after_mib": 0,
+  "free_vram_before_run_gb": 139.29,
+  "total_vram_gb": 139.8,
+  "torch_peak_allocated_gb": {
+    "scenario_a_original": 43.8,
+    "scenario_b_stripe": 43.8,
+    "scenario_c_sweatshirt": 43.8,
+    "scenario_d_cardigan": 43.8
+  },
+  "offload_or_quantization_used": false,
+  "vram_scope": "Wan 5B transformer (bf16), UMT5-XXL (bf16) and VAE (float32) resident in one process, no offload, no tiling. FASHN is not in this process (Phase 0 peak 6.848 GB), whereas Track 1's peak has FASHN resident too. Peak includes PyTorch's cached memory.",
+  "input_sha256": {
+    "scenario_a_original": {
+      "sha256": "e31d2bd6b8f8d3d37694f3264a38b84c8d93214e87a30991c96396e34f5d0785",
+      "matches_manifest": true
+    },
+    "scenario_b_stripe": {
+      "sha256": "c1d04b1d3592e627096c5f7e24aefe6bbee55792a47ad7e256fc64ed643e3c0f",
+      "matches_manifest": true
+    },
+    "scenario_c_sweatshirt": {
+      "sha256": "ff1ddadff3ff6316398ae9484016389c39ea914c301e9dea9c18b2abf7165054",
+      "matches_manifest": true
+    },
+    "scenario_d_cardigan": {
+      "sha256": "f0dcc873cd34037b4391564b52021ab33a22a310f02cd55e32daf31fb5da8f67",
+      "matches_manifest": true
+    }
+  },
+  "input_preparation": "720x1280 shared PNG, 8 px cropped left and right to 704x1280; no scaling.",
+  "resolution": [
+    704,
+    1280
+  ],
+  "canonical_frames_per_scenario": 36,
+  "generated_frames_per_scenario": 121,
+  "videos": {
+    "scenario_a_original": {
+      "codec_name": "h264",
+      "width": 704,
+      "height": 1280,
+      "pix_fmt": "yuv420p",
+      "r_frame_rate": "24/1",
+      "duration": "4.666667",
+      "nb_read_frames": "112",
+      "size_bytes": 1640003
+    },
+    "scenario_b_stripe": {
+      "codec_name": "h264",
+      "width": 704,
+      "height": 1280,
+      "pix_fmt": "yuv420p",
+      "r_frame_rate": "24/1",
+      "duration": "4.666667",
+      "nb_read_frames": "112",
+      "size_bytes": 1832309
+    },
+    "scenario_c_sweatshirt": {
+      "codec_name": "h264",
+      "width": 704,
+      "height": 1280,
+      "pix_fmt": "yuv420p",
+      "r_frame_rate": "24/1",
+      "duration": "4.666667",
+      "nb_read_frames": "112",
+      "size_bytes": 1624955
+    },
+    "scenario_d_cardigan": {
+      "codec_name": "h264",
+      "width": 704,
+      "height": 1280,
+      "pix_fmt": "yuv420p",
+      "r_frame_rate": "24/1",
+      "duration": "4.666667",
+      "nb_read_frames": "112",
+      "size_bytes": 1640672
+    }
+  },
+  "canonical_frame_files": {
+    "scenario_a_original": 36,
+    "scenario_b_stripe": 36,
+    "scenario_c_sweatshirt": 36,
+    "scenario_d_cardigan": 36
+  },
+  "generation": {
+    "wan": {
+      "model": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+      "revision": "b8fff7315c768468a5333511427288870b2e9635",
+      "steps": 50,
+      "guidance": 5.0,
+      "flow_shift": 5.0,
+      "scheduler": "UniPCMultistepScheduler",
+      "dtype": "bfloat16 (VAE float32)",
+      "seeds": {
+        "scenario_a_original": 2,
+        "scenario_b_stripe": 2,
+        "scenario_c_sweatshirt": 2,
+        "scenario_d_cardigan": 2
+      },
+      "lora_in_final_outputs": false,
+      "prompts_source": "scripts/remote/track4/prompts_final.json: A, B, C verbatim from outputs/track_1/metrics.json; D with the turn reworded (see disclosures)",
+      "conditioning": {
+        "mode": "first + last frame, both the scenario's 0-degree image",
+        "stock_last_image_support": "No. WanImageToVideoPipeline accepts last_image, but for TI2V-5B (expand_timesteps=True) prepare_latents never uses it and raises no error.",
+        "how": "A small subclass (wan5b_stage.py LoopPipeline) applies the model's own first-frame rule to the last latent as well: clean latent, token timestep 0. Weights, scheduler and denoising loop are the official ones. This is zero-shot use, not an officially documented 5B mode.",
+        "trimmed_frames": "Of 121 generated frames, 113-120 are dropped: 117-120 are the held conditioning latent and 113-116 flash about 12 of 255 levels brighter.",
+        "time_reversal": "The 5B model turned counterclockwise in every trial whose direction was measured. The closed loop is played backwards to give the same clockwise direction as Track 1. No pixel is changed; frame 0 stays the 0-degree image."
+      },
+      "prompts": {
+        "scenario_a_original": {
+          "positive": "Studio turntable video. A young woman with a short brown bob haircut, wearing an oversized white short-sleeve t-shirt with black cursive lettering on the chest and a plain blank white back, a pastel yellow pleated skirt, white crew socks and white sneakers, stands still with arms relaxed at her sides on a slowly rotating turntable platform. The turntable carries her through one full 360 degree clockwise revolution at constant speed: front view, then side profile, then her back fully facing the camera with only the back of her head and the back of her clothes visible, then the other side profile, then front view again. Her body stays rigid like a mannequin, feet planted together, neutral expression. Static locked-off camera at chest height, full body in frame from head to shoes, plain seamless warm grey studio backdrop, soft even lighting, photorealistic, sharp detail.",
+          "negative": "walking, stepping, dancing, gesturing, raising arms, camera movement, zoom, cropped body, reversing direction, turning back halfway, stopping, extra limbs, duplicate person, deformed hands, distorted limbs, face change, identity drift, hair length change, clothes changing, text, watermark, subtitles, blurry, low quality, overexposed, cartoon, painting, lettering on the back"
+        },
+        "scenario_b_stripe": {
+          "positive": "Studio turntable video. A young woman with a short brown bob haircut, wearing a long-sleeve top with continuous navy and cream horizontal stripes wrapping evenly around the chest, both sleeves and the back, a pastel yellow pleated skirt, white crew socks and white sneakers, stands still with arms relaxed at her sides on a slowly rotating turntable platform. The turntable carries her through one full 360 degree clockwise revolution at constant speed: front view, then side profile, then her back fully facing the camera with only the back of her head and the back of her clothes visible, then the other side profile, then front view again. Her body stays rigid like a mannequin, feet planted together, neutral expression. Static locked-off camera at chest height, full body in frame from head to shoes, plain seamless warm grey studio backdrop, soft even lighting, photorealistic, sharp detail.",
+          "negative": "walking, stepping, dancing, gesturing, raising arms, camera movement, zoom, cropped body, reversing direction, turning back halfway, stopping, extra limbs, duplicate person, deformed hands, distorted limbs, face change, identity drift, hair length change, clothes changing, text, watermark, subtitles, blurry, low quality, overexposed, cartoon, painting, text, lettering, broken stripes, vertical stripes, solid color sleeves"
+        },
+        "scenario_c_sweatshirt": {
+          "positive": "Studio turntable video. A young woman with a short brown bob haircut, wearing a solid dark charcoal oversized drop-shoulder crewneck sweatshirt with ribbed cuffs and hem and a completely plain back, a pastel yellow pleated skirt, white crew socks and white sneakers, stands still with arms relaxed at her sides on a slowly rotating turntable platform. The turntable carries her through one full 360 degree clockwise revolution at constant speed: front view, then side profile, then her back fully facing the camera with only the back of her head and the back of her clothes visible, then the other side profile, then front view again. Her body stays rigid like a mannequin, feet planted together, neutral expression. Static locked-off camera at chest height, full body in frame from head to shoes, plain seamless warm grey studio backdrop, soft even lighting, photorealistic, sharp detail.",
+          "negative": "walking, stepping, dancing, gesturing, raising arms, camera movement, zoom, cropped body, reversing direction, turning back halfway, stopping, extra limbs, duplicate person, deformed hands, distorted limbs, face change, identity drift, hair length change, clothes changing, text, watermark, subtitles, blurry, low quality, overexposed, cartoon, painting, text, lettering, logo, print, hood, zipper"
+        },
+        "scenario_d_cardigan": {
+          "positive": "Studio turntable video. A young woman with a short brown bob haircut, wearing a deep burgundy knit crewneck cardigan, closed, with one row of buttons only on the front placket, and a plain solid deep burgundy knit back with no buttons on the back, a pastel yellow pleated skirt, white crew socks and white sneakers, stands still with arms relaxed at her sides on a slowly rotating turntable platform. The turntable carries her through one full 360 degree counterclockwise revolution at constant speed: front view, then right side profile with her nose and shoes pointing to the right edge of the frame, then her back fully facing the camera with only the back of her head and the back of her clothes visible, then left side profile with her nose and shoes pointing to the left edge of the frame, then front view again. Every angle in between is shown in one continuous unbroken shot, head and body turning together. Her body stays rigid like a mannequin, feet planted together, neutral expression. Static locked-off camera at chest height, full body in frame from head to shoes, plain seamless warm grey studio backdrop, soft even lighting, photorealistic, sharp detail.",
+          "negative": "walking, stepping, dancing, gesturing, raising arms, camera movement, zoom, cropped body, reversing direction, turning back halfway, stopping, extra limbs, duplicate person, deformed hands, distorted limbs, face change, identity drift, hair length change, clothes changing, text, watermark, subtitles, blurry, low quality, overexposed, cartoon, painting, buttons on the back, duplicated buttons on back, open cardigan, text, lettering, cross dissolve, fade, morphing, jump cut, head turning separately from body"
+        }
+      }
+    },
+    "shared_fashn_vton": {
+      "source": "Phase 0 shared FASHN VTON v1.5 (fashn-ai/fashn-vton-1.5, Apache-2.0, steps=50, guidance=1.5, flat-lay, segmentation_free=True)",
+      "seeds": {
+        "scenario_a_original": null,
+        "scenario_b_stripe": 5,
+        "scenario_c_sweatshirt": 42,
+        "scenario_d_cardigan": 42
+      }
+    }
+  },
+  "trials": [
+    {
+      "set": "p1",
+      "scenario": "A",
+      "setting": "first frame only, 121 frames, seed 0",
+      "result": "stops at about 270 degrees"
+    },
+    {
+      "set": "p1",
+      "scenario": "A",
+      "setting": "first frame only, 81 frames, seed 0",
+      "result": "stops before the second side profile"
+    },
+    {
+      "set": "p1",
+      "scenario": "A",
+      "setting": "first + last, 81 frames, seed 0",
+      "result": "jumps from back view to front view"
+    },
+    {
+      "set": "p1",
+      "scenario": "A",
+      "setting": "first + last, 121 frames, seed 0",
+      "result": "full turn, counterclockwise"
+    },
+    {
+      "set": "p2",
+      "scenario": "A (seeds 0, 1, 2), B, C, D (seed 0)",
+      "setting": "20 steps, prompt asks for left profile first",
+      "result": "all still counterclockwise; B back invented as a solid navy panel"
+    },
+    {
+      "set": "p3",
+      "scenario": "B (seeds 0, 1, 2), C, D (seed 0)",
+      "setting": "50 steps, Track 1 prompts",
+      "result": "B complete with all three seeds; C and D seed 0 morph or dissolve from back to front"
+    },
+    {
+      "set": "p4",
+      "scenario": "A, B, C, D (seeds 0 and 2)",
+      "setting": "50 steps, prompt describes the counterclockwise turn",
+      "result": "C and D seed 0 still morph; seed 2 completes in all four"
+    },
+    {
+      "set": "final_ccw",
+      "scenario": "A, B, C, D",
+      "setting": "seed 2, counterclockwise prompt",
+      "result": "rejected: B shows a third leg around 180 degrees"
+    },
+    {
+      "set": "final_t1",
+      "scenario": "A, B, C, D",
+      "setting": "seed 2, Track 1 prompts",
+      "result": "rejected: D jumps from back to front; A, B, C complete"
+    },
+    {
+      "set": "final",
+      "scenario": "A, B, C, D",
+      "setting": "seed 2; Track 1 prompts for A, B, C; counterclockwise prompt for D",
+      "result": "delivered"
+    }
+  ],
+  "disclosures": [
+    "Seed and prompt were selected by eye and by the measured rotation over the trials listed under 'trials'. Trial time is not in the timings. Without this selection a single run often fails: seed 0 failed for C and D with both prompts.",
+    "Prompts for A, B and C are Track 1's, word for word. D uses Track 1's prompt with the turn described as counterclockwise, one added sentence on continuity and five extra negative terms.",
+    "Differences from Track 1: 50 steps and guidance 5.0 (Track 1: 40 steps, 3.5/3.5), 121 generated frames (Track 1: 81), 704 px width (Track 1: 720), seed 2 (Track 1: 0).",
+    "Garment BACK photos were not used: every back view is the model's inference from the front image and the text prompt.",
+    "The model does not turn at constant speed. The 36 frames are generated frames (no interpolation) chosen by body angle from DWPose shoulders; the MP4s keep native timing, including a hold near 0 degrees.",
+    "Strip and sheet tiles are 352x640 instead of the helper's default 360x640, so 704x1280 frames are not stretched."
+  ],
+  "observed_defects": [
+    "A original: the chest lettering is sharp at 0 degrees but its letter shapes break up from about 30 to 90 degrees and 270 to 330 degrees.",
+    "All scenarios: the face differs from the photo in three-quarter and profile views (nose, lips and eyes change, eyes look lowered or uneven), and it differs slightly between scenarios.",
+    "Loop seam: mean difference between the last kept view and frame 0 is 2.7 (A), 6.3 (B), 5.1 (C) and 3.9 (D) of 255, so a small jump can show when the MP4 loops. Track 1 measured 1.8 to 2.2.",
+    "Backdrop brightness changes by 2.5 to 4 of 255 levels during the turn.",
+    "B stripe: stripes on the front and sleeves do not always line up at the armhole, stripes at the shoulder are irregular around 60 and 270 to 300 degrees, and the top hangs away from the body in side views.",
+    "C sweatshirt: sleeves balloon and an extra diagonal seam appears on the sleeve around 90 to 140 degrees.",
+    "Back views: feet are splayed in A, B and C, and in D the feet touch, so foot placement differs between scenarios. She pivots on her feet instead of standing on a rigid turntable, and the floor shadow does not rotate.",
+    "Skirt pleats and hair strands seen from behind differ between scenarios, because each back view is generated independently.",
+    "Faint vertical streaks in the top and bottom backdrop padding come from the shared 720x1280 input."
+  ],
+  "angle_calibration": {
+    "scenario_a_original": {
+      "time_reversed": true,
+      "source_frame_ids": [
+        0,
+        107,
+        102,
+        98,
+        95,
+        94,
+        92,
+        90,
+        88,
+        85,
+        83,
+        81,
+        79,
+        77,
+        75,
+        72,
+        70,
+        67,
+        65,
+        62,
+        59,
+        56,
+        54,
+        52,
+        50,
+        47,
+        44,
+        41,
+        38,
+        36,
+        34,
+        32,
+        29,
+        25,
+        22,
+        17
+      ],
+      "unique_source_frames": 36,
+      "knot_frames_0_90_180_270_360": [
+        0.0,
+        26.71,
+        47.5,
+        70.6,
+        112.0
+      ],
+      "frame_angles_deg": [
+        0.0,
+        10.2,
+        20.4,
+        30.4,
+        42.1,
+        47.3,
+        58.5,
+        69.7,
+        79.3,
+        91.3,
+        99.8,
+        108.9,
+        118.6,
+        128.5,
+        137.9,
+        151.3,
+        159.4,
+        171.3,
+        179.2,
+        190.1,
+        199.2,
+        210.4,
+        220.4,
+        230.4,
+        239.4,
+        250.9,
+        261.1,
+        271.3,
+        281.8,
+        290.6,
+        300.4,
+        309.1,
+        319.2,
+        330.8,
+        338.9,
+        349.8
+      ],
+      "max_abs_angle_error_deg": 2.73,
+      "shoulder_zero_crossings": 2,
+      "angle_monotonic_after_smoothing": true,
+      "max_deg_per_frame": 5.7,
+      "nose_minus_neck_px_at_90": -84.7,
+      "nose_minus_neck_px_at_270": 84.2,
+      "seam_mae_0_255": 2.68,
+      "max_adjacent_frame_mae_0_255": 3.39,
+      "backdrop_level_range_0_255": [
+        182.0,
+        184.5
+      ],
+      "input_vs_frame0_mae_0_255": 0.89,
+      "mp4_frames": 112
+    },
+    "scenario_b_stripe": {
+      "time_reversed": true,
+      "source_frame_ids": [
+        0,
+        110,
+        106,
+        102,
+        99,
+        96,
+        94,
+        92,
+        89,
+        84,
+        82,
+        79,
+        76,
+        74,
+        71,
+        68,
+        65,
+        62,
+        59,
+        56,
+        54,
+        51,
+        48,
+        45,
+        42,
+        39,
+        36,
+        35,
+        32,
+        29,
+        27,
+        24,
+        22,
+        18,
+        15,
+        11
+      ],
+      "unique_source_frames": 36,
+      "knot_frames_0_90_180_270_360": [
+        0.0,
+        27.79,
+        52.5,
+        77.34,
+        112.0
+      ],
+      "frame_angles_deg": [
+        0.0,
+        8.8,
+        19.9,
+        30.9,
+        39.6,
+        51.0,
+        61.4,
+        70.6,
+        79.6,
+        91.2,
+        98.6,
+        110.2,
+        121.2,
+        128.4,
+        140.2,
+        150.7,
+        159.5,
+        168.6,
+        179.6,
+        191.9,
+        200.0,
+        209.8,
+        219.5,
+        229.3,
+        239.2,
+        248.4,
+        261.9,
+        267.5,
+        281.0,
+        291.2,
+        299.2,
+        311.4,
+        318.9,
+        330.4,
+        338.7,
+        349.8
+      ],
+      "max_abs_angle_error_deg": 2.51,
+      "shoulder_zero_crossings": 2,
+      "angle_monotonic_after_smoothing": true,
+      "max_deg_per_frame": 5.7,
+      "nose_minus_neck_px_at_90": -77.3,
+      "nose_minus_neck_px_at_270": 75.2,
+      "seam_mae_0_255": 6.29,
+      "max_adjacent_frame_mae_0_255": 6.94,
+      "backdrop_level_range_0_255": [
+        180.5,
+        184.5
+      ],
+      "input_vs_frame0_mae_0_255": 1.03,
+      "mp4_frames": 112
+    },
+    "scenario_c_sweatshirt": {
+      "time_reversed": true,
+      "source_frame_ids": [
+        0,
+        109,
+        105,
+        102,
+        98,
+        96,
+        94,
+        92,
+        89,
+        83,
+        78,
+        76,
+        74,
+        72,
+        70,
+        67,
+        63,
+        60,
+        57,
+        53,
+        50,
+        47,
+        45,
+        42,
+        40,
+        37,
+        35,
+        33,
+        30,
+        27,
+        26,
+        23,
+        21,
+        18,
+        14,
+        10
+      ],
+      "unique_source_frames": 36,
+      "knot_frames_0_90_180_270_360": [
+        0.0,
+        28.38,
+        55.5,
+        79.31,
+        112.0
+      ],
+      "frame_angles_deg": [
+        0.0,
+        9.9,
+        21.2,
+        28.9,
+        40.6,
+        48.9,
+        59.8,
+        69.5,
+        78.9,
+        90.4,
+        101.4,
+        111.5,
+        121.8,
+        130.9,
+        138.7,
+        148.9,
+        160.7,
+        170.7,
+        179.9,
+        191.3,
+        200.4,
+        210.7,
+        218.2,
+        229.9,
+        238.2,
+        250.9,
+        259.6,
+        268.2,
+        278.8,
+        292.4,
+        297.6,
+        311.7,
+        319.4,
+        329.7,
+        340.8,
+        349.8
+      ],
+      "max_abs_angle_error_deg": 2.44,
+      "shoulder_zero_crossings": 2,
+      "angle_monotonic_after_smoothing": true,
+      "max_deg_per_frame": 5.6,
+      "nose_minus_neck_px_at_90": -74.9,
+      "nose_minus_neck_px_at_270": 83.3,
+      "seam_mae_0_255": 5.06,
+      "max_adjacent_frame_mae_0_255": 5.36,
+      "backdrop_level_range_0_255": [
+        180.5,
+        184.5
+      ],
+      "input_vs_frame0_mae_0_255": 0.8,
+      "mp4_frames": 112
+    },
+    "scenario_d_cardigan": {
+      "time_reversed": true,
+      "source_frame_ids": [
+        0,
+        107,
+        103,
+        99,
+        96,
+        94,
+        92,
+        90,
+        88,
+        86,
+        84,
+        82,
+        79,
+        77,
+        74,
+        72,
+        70,
+        66,
+        62,
+        59,
+        56,
+        53,
+        50,
+        47,
+        44,
+        41,
+        37,
+        34,
+        32,
+        30,
+        28,
+        25,
+        22,
+        18,
+        14,
+        8
+      ],
+      "unique_source_frames": 36,
+      "knot_frames_0_90_180_270_360": [
+        0.0,
+        26.47,
+        49.0,
+        78.02,
+        112.0
+      ],
+      "frame_angles_deg": [
+        0.0,
+        10.5,
+        18.9,
+        30.1,
+        41.1,
+        51.0,
+        61.0,
+        70.0,
+        78.9,
+        88.0,
+        98.0,
+        108.3,
+        121.0,
+        128.3,
+        141.9,
+        151.6,
+        159.2,
+        170.1,
+        180.5,
+        189.4,
+        199.6,
+        211.4,
+        221.3,
+        230.7,
+        240.1,
+        249.2,
+        260.5,
+        270.7,
+        279.8,
+        289.6,
+        299.4,
+        311.7,
+        320.3,
+        329.8,
+        339.4,
+        349.8
+      ],
+      "max_abs_angle_error_deg": 2.03,
+      "shoulder_zero_crossings": 2,
+      "angle_monotonic_after_smoothing": true,
+      "max_deg_per_frame": 5.2,
+      "nose_minus_neck_px_at_90": -77.7,
+      "nose_minus_neck_px_at_270": 72.9,
+      "seam_mae_0_255": 3.89,
+      "max_adjacent_frame_mae_0_255": 4.24,
+      "backdrop_level_range_0_255": [
+        180.9,
+        184.5
+      ],
+      "input_vs_frame0_mae_0_255": 0.79,
+      "mp4_frames": 112
+    }
+  },
+  "license_audit": [
+    {
+      "component": "Wan2.2-TI2V-5B (transformer + Wan2.2 VAE)",
+      "version": "b8fff7315c768468a5333511427288870b2e9635",
+      "code_license": "Apache-2.0",
+      "weights_license": "Apache-2.0",
+      "commercial_use": "yes",
+      "note": "Hugging Face model card licence at the pinned revision."
+    },
+    {
+      "component": "UMT5-XXL text encoder (in Wan repo)",
+      "version": "b8fff7315c768468a5333511427288870b2e9635",
+      "code_license": "Apache-2.0",
+      "weights_license": "Apache-2.0",
+      "commercial_use": "yes",
+      "note": ""
+    },
+    {
+      "component": "FASHN VTON v1.5 (shared Phase 0 input)",
+      "version": "1.5.0",
+      "code_license": "Apache-2.0",
+      "weights_license": "Apache-2.0 (fashn-ai/fashn-vton-1.5)",
+      "commercial_use": "yes",
+      "note": "Not run in Track 4; its Phase 0 images are the inputs."
+    },
+    {
+      "component": "FASHN Human Parser (dependency of FASHN VTON)",
+      "version": "0.1.1",
+      "code_license": "NVIDIA Source Code License for SegFormer (non-commercial)",
+      "weights_license": "NVIDIA Source Code License for SegFormer (non-commercial)",
+      "commercial_use": "NO",
+      "note": "Not loaded in Track 4. Phase 0 used segmentation_free=True with flat-lay photos, where the parser result is unused.",
+      "weights_loaded_at_runtime": false,
+      "commercial_path": "Vendor the few label constants, drop the fashn-human-parser dependency and skip its download."
+    },
+    {
+      "component": "DWPose + YOLOX ONNX",
+      "version": "fashn-ai/DWPose",
+      "code_license": "Apache-2.0",
+      "weights_license": "Apache-2.0",
+      "commercial_use": "yes",
+      "note": "Only used after generation to measure rotation angle."
+    },
+    {
+      "component": "diffusers",
+      "version": "0.44.0",
+      "code_license": "Apache-2.0",
+      "weights_license": "n/a",
+      "commercial_use": "yes",
+      "note": ""
+    },
+    {
+      "component": "transformers",
+      "version": "5.27.1",
+      "code_license": "Apache-2.0",
+      "weights_license": "n/a",
+      "commercial_use": "yes",
+      "note": ""
+    },
+    {
+      "component": "accelerate",
+      "version": "1.16.0",
+      "code_license": "Apache-2.0",
+      "weights_license": "n/a",
+      "commercial_use": "yes",
+      "note": ""
+    },
+    {
+      "component": "torch",
+      "version": "2.11.0+cu128",
+      "code_license": "BSD-3-Clause",
+      "weights_license": "n/a",
+      "commercial_use": "yes",
+      "note": ""
+    },
+    {
+      "component": "onnxruntime-gpu",
+      "version": "1.32.0",
+      "code_license": "MIT",
+      "weights_license": "n/a",
+      "commercial_use": "yes",
+      "note": ""
+    },
+    {
+      "component": "opencv-python-headless",
+      "version": "5.1.0.95",
+      "code_license": "Apache-2.0",
+      "weights_license": "n/a",
+      "commercial_use": "yes",
+      "note": ""
+    },
+    {
+      "component": "safetensors",
+      "version": "0.8.0",
+      "code_license": "Apache-2.0",
+      "weights_license": "n/a",
+      "commercial_use": "yes",
+      "note": ""
+    },
+    {
+      "component": "tokenizers",
+      "version": "0.23.3",
+      "code_license": "Apache-2.0",
+      "weights_license": "n/a",
+      "commercial_use": "yes",
+      "note": ""
+    },
+    {
+      "component": "ftfy",
+      "version": "6.3.1",
+      "code_license": "Apache-2.0",
+      "weights_license": "n/a",
+      "commercial_use": "yes",
+      "note": ""
+    },
+    {
+      "component": "numpy",
+      "version": "2.5.5",
+      "code_license": "BSD-3-Clause and others",
+      "weights_license": "n/a",
+      "commercial_use": "yes",
+      "note": ""
+    },
+    {
+      "component": "scipy",
+      "version": "1.18.1",
+      "code_license": "BSD-3-Clause",
+      "weights_license": "n/a",
+      "commercial_use": "yes",
+      "note": ""
+    },
+    {
+      "component": "pillow",
+      "version": "13.0.0",
+      "code_license": "MIT-CMU",
+      "weights_license": "n/a",
+      "commercial_use": "yes",
+      "note": ""
+    },
+    {
+      "component": "NVIDIA CUDA / cuDNN wheels",
+      "version": "cu12.8",
+      "code_license": "NVIDIA proprietary EULA",
+      "weights_license": "n/a",
+      "commercial_use": "yes, under EULA terms",
+      "note": "Runtime dependency of torch."
+    },
+    {
+      "component": "FFmpeg + libx264",
+      "version": "9.1 conda-forge",
+      "code_license": "GPL (--enable-gpl --enable-version3)",
+      "weights_license": "n/a",
+      "commercial_use": "conditional",
+      "note": "Separate command-line process for MP4 encoding, not linked. Do not ship this binary in a closed product; use a hardware encoder, OpenH264 or an x264 commercial licence. H.264 patents are separate."
+    }
+  ],
+  "environment": "Reused /home/higgs/turntable-vton-bench/envs/track1 unchanged; package list in outputs/track_1/metrics.json."
+}

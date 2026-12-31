@@ -1,0 +1,90 @@
+{
+ "conditioning": {
+  "mode": "first + last frame, both the scenario's 0-degree image",
+  "stock_last_image_support": "No. WanImageToVideoPipeline accepts last_image, but for TI2V-5B (expand_timesteps=True) prepare_latents never uses it and raises no error.",
+  "how": "A small subclass (wan5b_stage.py LoopPipeline) applies the model's own first-frame rule to the last latent as well: clean latent, token timestep 0. Weights, scheduler and denoising loop are the official ones. This is zero-shot use, not an officially documented 5B mode.",
+  "trimmed_frames": "Of 121 generated frames, 113-120 are dropped: 117-120 are the held conditioning latent and 113-116 flash about 12 of 255 levels brighter.",
+  "time_reversal": "The 5B model turned counterclockwise in every trial whose direction was measured. The closed loop is played backwards to give the same clockwise direction as Track 1. No pixel is changed; frame 0 stays the 0-degree image."
+ },
+ "trials": [
+  {
+   "set": "p1",
+   "scenario": "A",
+   "setting": "first frame only, 121 frames, seed 0",
+   "result": "stops at about 270 degrees"
+  },
+  {
+   "set": "p1",
+   "scenario": "A",
+   "setting": "first frame only, 81 frames, seed 0",
+   "result": "stops before the second side profile"
+  },
+  {
+   "set": "p1",
+   "scenario": "A",
+   "setting": "first + last, 81 frames, seed 0",
+   "result": "jumps from back view to front view"
+  },
+  {
+   "set": "p1",
+   "scenario": "A",
+   "setting": "first + last, 121 frames, seed 0",
+   "result": "full turn, counterclockwise"
+  },
+  {
+   "set": "p2",
+   "scenario": "A (seeds 0, 1, 2), B, C, D (seed 0)",
+   "setting": "20 steps, prompt asks for left profile first",
+   "result": "all still counterclockwise; B back invented as a solid navy panel"
+  },
+  {
+   "set": "p3",
+   "scenario": "B (seeds 0, 1, 2), C, D (seed 0)",
+   "setting": "50 steps, Track 1 prompts",
+   "result": "B complete with all three seeds; C and D seed 0 morph or dissolve from back to front"
+  },
+  {
+   "set": "p4",
+   "scenario": "A, B, C, D (seeds 0 and 2)",
+   "setting": "50 steps, prompt describes the counterclockwise turn",
+   "result": "C and D seed 0 still morph; seed 2 completes in all four"
+  },
+  {
+   "set": "final_ccw",
+   "scenario": "A, B, C, D",
+   "setting": "seed 2, counterclockwise prompt",
+   "result": "rejected: B shows a third leg around 180 degrees"
+  },
+  {
+   "set": "final_t1",
+   "scenario": "A, B, C, D",
+   "setting": "seed 2, Track 1 prompts",
+   "result": "rejected: D jumps from back to front; A, B, C complete"
+  },
+  {
+   "set": "final",
+   "scenario": "A, B, C, D",
+   "setting": "seed 2; Track 1 prompts for A, B, C; counterclockwise prompt for D",
+   "result": "delivered"
+  }
+ ],
+ "disclosures": [
+  "Seed and prompt were selected by eye and by the measured rotation over the trials listed under 'trials'. Trial time is not in the timings. Without this selection a single run often fails: seed 0 failed for C and D with both prompts.",
+  "Prompts for A, B and C are Track 1's, word for word. D uses Track 1's prompt with the turn described as counterclockwise, one added sentence on continuity and five extra negative terms.",
+  "Differences from Track 1: 50 steps and guidance 5.0 (Track 1: 40 steps, 3.5/3.5), 121 generated frames (Track 1: 81), 704 px width (Track 1: 720), seed 2 (Track 1: 0).",
+  "Garment BACK photos were not used: every back view is the model's inference from the front image and the text prompt.",
+  "The model does not turn at constant speed. The 36 frames are generated frames (no interpolation) chosen by body angle from DWPose shoulders; the MP4s keep native timing, including a hold near 0 degrees.",
+  "Strip and sheet tiles are 352x640 instead of the helper's default 360x640, so 704x1280 frames are not stretched."
+ ],
+ "observed_defects": [
+  "A original: the chest lettering is sharp at 0 degrees but its letter shapes break up from about 30 to 90 degrees and 270 to 330 degrees.",
+  "All scenarios: the face differs from the photo in three-quarter and profile views (nose, lips and eyes change, eyes look lowered or uneven), and it differs slightly between scenarios.",
+  "Loop seam: mean difference between the last kept view and frame 0 is 2.7 (A), 6.3 (B), 5.1 (C) and 3.9 (D) of 255, so a small jump can show when the MP4 loops. Track 1 measured 1.8 to 2.2.",
+  "Backdrop brightness changes by 2.5 to 4 of 255 levels during the turn.",
+  "B stripe: stripes on the front and sleeves do not always line up at the armhole, stripes at the shoulder are irregular around 60 and 270 to 300 degrees, and the top hangs away from the body in side views.",
+  "C sweatshirt: sleeves balloon and an extra diagonal seam appears on the sleeve around 90 to 140 degrees.",
+  "Back views: feet are splayed in A, B and C, and in D the feet touch, so foot placement differs between scenarios. She pivots on her feet instead of standing on a rigid turntable, and the floor shadow does not rotate.",
+  "Skirt pleats and hair strands seen from behind differ between scenarios, because each back view is generated independently.",
+  "Faint vertical streaks in the top and bottom backdrop padding come from the shared 720x1280 input."
+ ]
+}

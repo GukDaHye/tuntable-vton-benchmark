@@ -1,0 +1,32 @@
+[
+ {
+  "name": "B_t1_s0",
+  "scenario": "scenario_b_stripe",
+  "loop": true,
+  "seed": 0
+ },
+ {
+  "name": "B_t1_s1",
+  "scenario": "scenario_b_stripe",
+  "loop": true,
+  "seed": 1
+ },
+ {
+  "name": "B_t1_s2",
+  "scenario": "scenario_b_stripe",
+  "loop": true,
+  "seed": 2
+ },
+ {
+  "name": "C_t1_s0",
+  "scenario": "scenario_c_sweatshirt",
+  "loop": true,
+  "seed": 0
+ },
+ {
+  "name": "D_t1_s0",
+  "scenario": "scenario_d_cardigan",
+  "loop": true,
+  "seed": 0
+ }
+]
