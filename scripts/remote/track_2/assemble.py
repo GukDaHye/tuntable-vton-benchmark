@@ -61,40 +61,61 @@ def main():
         videos[sid] = video_info(o / "videos" / f"{sid}.mp4")
     build_4scenario_front_back_sheet(pairs, str(o / "sheets" / "track_2_4scenario_front_back.png"),
                                      "Track 2 - FASHN VTON v1.5 + LHM-1B 3DGS - front / back")
-    vt, lh = (json.loads((o / p).read_text()) for p in ("vton_2d/vton_report.json", "lhm_report.json"))
-    vv, vl = (json.loads((o / p).read_text()) for p in ("vram_vton.json", "vram_lhm.json"))
-    A = lh["scenarios"]["scenario_a_original"]
-    init = lh["model_load_sec"] + lh["body_estimation_sec"] + A["total_sec"]
-    warm = {s: round(vt["swaps"][s]["vton_sec"] + lh["scenarios"][s]["total_sec"], 3) for s, _ in SC[1:]}
-    avg = sum(warm.values()) / 3
+    lh, vl = (json.loads((o / p).read_text()) for p in ("lhm_report.json", "vram_lhm.json"))
+    man, sc = lh["shared_vton_manifest"], lh["scenarios"]
+    for s, _ in SC:
+        assert lh["input_sha256"][s] == man["files"][f"{s}_720x1280.png"]["sha256"], s
+    # Headline timings follow Track 1: model loads counted in the initial avatar, file writing excluded.
+    writes = {s: sc[s]["encode_and_png_sec"] + sc[s]["ply_save_sec"] for s in sc}
+    gen = {s: sc[s]["total_sec"] - writes[s] for s in sc}
+    A, vload = "scenario_a_original", man["vton_model_load_sec"]
+    loads = lh["model_load_sec"] + lh["body_estimation_sec"]
+    init = vload + loads + gen[A]
+    G = [s for s, _ in SC[1:]]
+    vsec = man["vton_warm_sec"]
+    warm = {s: round(vsec[s] + gen[s], 3) for s in G}
+    warm_w = {s: round(vsec[s] + sc[s]["total_sec"], 3) for s in G}
+    repeat = {s: round(vsec[s] + lh["repeat_pass"][s]["total_sec"], 3) for s in G}
+    mean = lambda d: sum(d.values()) / len(d)
+    avg = mean(warm)
     keys = ("peak_vram_own_gb", "peak_vram_gpu_gb", "residual_vram_own_mib", "foreign_active", "foreign_peak_mib",
             "wall_time_sec", "exit_code", "gpu_lock_held")
     m = {
-        "track": "track_2", "pipeline": "FASHN VTON v1.5 -> LHM-1B 3DGS -> gsplat orbit", "attempt": a.attempt,
+        "track": "track_2", "pipeline": "Shared Phase 0 FASHN VTON v1.5 images -> LHM-1B 3DGS -> gsplat orbit",
+        "attempt": a.attempt,
+        "input_dir": lh["input_dir"], "input_sha256": lh["input_sha256"], "input_sha256_matches_manifest": True,
         "timing": {
             "initial_avatar_sec": round(init, 3),
-            "initial_breakdown": {"lhm_model_load_sec": lh["model_load_sec"], "body_estimation_sec": lh["body_estimation_sec"],
-                                  "scenario_a": A},
-            "vton_model_load_sec": vt["model_load_sec"],
-            "initial_avatar_sec_including_vton_load": round(init + vt["model_load_sec"], 3),
+            "initial_breakdown": {"shared_vton_model_load_sec": vload, "lhm_model_load_sec": lh["model_load_sec"],
+                                  "body_estimation_sec": lh["body_estimation_sec"], "scenario_a": sc[A]},
+            "initial_avatar_sec_excluding_vton_load": round(init - vload, 3),
+            "initial_avatar_sec_including_file_writing": round(init + writes[A], 3),
             "warm_swap_sec": warm, "warm_swap_sec_avg": round(avg, 3),
-            "warm_breakdown": {s: {"vton_sec": vt["swaps"][s]["vton_sec"], **lh["scenarios"][s]} for s in warm},
-            "actual_total_a_to_d_sec": round(init + vt["model_load_sec"] + sum(warm.values()), 3),
+            "warm_swap_sec_including_file_writing": warm_w,
+            "warm_swap_sec_avg_including_file_writing": round(mean(warm_w), 3),
+            "warm_swap_sec_repeat_pass": repeat, "warm_swap_sec_avg_repeat_pass": round(mean(repeat), 3),
+            "warm_breakdown": {s: {"shared_vton_sec": vsec[s], "lhm_sec_excluding_writing": round(gen[s], 3), **sc[s]} for s in G},
+            "repeat_pass_breakdown": lh["repeat_pass"],
+            "actual_total_a_to_d_sec": round(init + sum(warm.values()), 3),
             "projected_3_garment_sec": round(init + 3 * avg, 3), "projected_10_garment_sec": round(init + 10 * avg, 3),
-            "note": "VTON and LHM ran as two processes in separate envs, one after the other; warm = VTON swap + LHM "
-                    "reconstruction + 144-view render + MP4/PNG/PLY writing."},
-        "vram": {"peak_vram_own_gb": max(vv["peak_vram_own_gb"], vl["peak_vram_own_gb"]),
-                 "peak_vram_gpu_gb": max(vv["peak_vram_gpu_gb"], vl["peak_vram_gpu_gb"]),
-                 "residual_vram_own_mib": max(vv["residual_vram_own_mib"], vl["residual_vram_own_mib"]),
-                 "foreign_active": vv["foreign_active"] or vl["foreign_active"],
-                 "stages": {"vton": {k: vv[k] for k in keys}, "lhm": {k: vl[k] for k in keys}}},
+            "note": "VTON times come from the shared Phase 0 manifest and were not measured in this run. Headline values use "
+                    "Track 1's definition: VTON and LHM loads count in the initial avatar and file writing is excluded; the "
+                    "*_including_file_writing values add MP4/PNG/PLY output. warm = shared VTON swap + LHM reconstruction + "
+                    "144-view render, first pass. repeat_pass times the same work a second time in the same process."},
+        "vram": {"peak_vram_own_gb": max(man["vton_peak_vram_own_gb"], vl["peak_vram_own_gb"]),
+                 "peak_vram_gpu_gb": vl["peak_vram_gpu_gb"], "residual_vram_own_mib": vl["residual_vram_own_mib"],
+                 "foreign_active": vl["foreign_active"],
+                 "stages": {"shared_vton": {"peak_vram_own_gb": man["vton_peak_vram_own_gb"], "source": "shared manifest.json"},
+                            "lhm": {k: vl[k] for k in keys}}},
         "gaussians": {s: {"count": v["gaussians"], "ply_bytes": v["ply_bytes"]} for s, v in lh["scenarios"].items()},
-        "settings": {"vton": {k: vt[k] for k in ("steps", "guidance_scale", "seed", "segmentation_free", "category",
-                                                 "garment_photo_type")},
+        "settings": {"shared_vton": {"source": man["source"], "seeds": man["seeds"]},
                      "lhm": {"pose_mode": lh["pose_mode"], "views": lh["views"], "camera": lh["camera"], "betas": lh["betas"]}},
         "output_checks": {"videos": videos, "frames": checks},
         "license_audit": LICENSE_AUDIT,
-        "runtime_files_opened": {"vton": vt["files_loaded"], "lhm": lh["files_loaded"]},
+        "runtime_files_opened": {"lhm": lh["files_loaded"], "note": "FASHN VTON was not run here; its licence rows come from the "
+                                 "file audit of the earlier Track 2 run (commit b27f51a)."},
+        "superseded_files": {"files": ["vton_2d/", "vram_vton.json", "debug/pose_probe.png", "debug/user_fullbody_clean_*.png"],
+                             "note": "Left over from the first run, which used its own VTON images; not used here."},
         "observed_defects": json.loads(a.notes.read_text()) if a.notes else [],
         "visual_grade": None, "visual_grade_note": "Not self-graded; independent grading by Neon."}
     (o / "metrics.json").write_text(json.dumps(m, indent=2, ensure_ascii=False))

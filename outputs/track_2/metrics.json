@@ -1,94 +1,138 @@
 {
   "track": "track_2",
-  "pipeline": "FASHN VTON v1.5 -> LHM-1B 3DGS -> gsplat orbit",
+  "pipeline": "Shared Phase 0 FASHN VTON v1.5 images -> LHM-1B 3DGS -> gsplat orbit",
   "attempt": 1,
+  "input_dir": "/home/higgs/turntable-vton-bench/repo/assets/preprocessed/vton_shared",
+  "input_sha256": {
+    "scenario_a_original": "e31d2bd6b8f8d3d37694f3264a38b84c8d93214e87a30991c96396e34f5d0785",
+    "scenario_b_stripe": "c1d04b1d3592e627096c5f7e24aefe6bbee55792a47ad7e256fc64ed643e3c0f",
+    "scenario_c_sweatshirt": "ff1ddadff3ff6316398ae9484016389c39ea914c301e9dea9c18b2abf7165054",
+    "scenario_d_cardigan": "f0dcc873cd34037b4391564b52021ab33a22a310f02cd55e32daf31fb5da8f67"
+  },
+  "input_sha256_matches_manifest": true,
   "timing": {
-    "initial_avatar_sec": 39.075,
+    "initial_avatar_sec": 50.073,
     "initial_breakdown": {
-      "lhm_model_load_sec": 27.437,
-      "body_estimation_sec": 0.464,
+      "shared_vton_model_load_sec": 6.05,
+      "lhm_model_load_sec": 35.449,
+      "body_estimation_sec": 0.602,
       "scenario_a": {
-        "preprocess_sec": 2.386,
-        "gaussian_inference_sec": 5.39,
-        "render_sec": 1.189,
-        "encode_and_png_sec": 2.145,
-        "ply_save_sec": 0.048,
-        "total_sec": 11.174,
+        "preprocess_sec": 2.767,
+        "gaussian_inference_sec": 4.55,
+        "render_sec": 0.645,
+        "encode_and_png_sec": 2.194,
+        "ply_save_sec": 0.047,
+        "total_sec": 10.213,
         "gaussians": 40000,
         "ply_bytes": 2720415
       }
     },
-    "vton_model_load_sec": 10.862,
-    "initial_avatar_sec_including_vton_load": 49.937,
+    "initial_avatar_sec_excluding_vton_load": 44.023,
+    "initial_avatar_sec_including_file_writing": 52.314,
     "warm_swap_sec": {
-      "scenario_b_stripe": 36.29,
-      "scenario_c_sweatshirt": 17.652,
-      "scenario_d_cardigan": 17.969
+      "scenario_b_stripe": 27.604,
+      "scenario_c_sweatshirt": 10.08,
+      "scenario_d_cardigan": 10.08
     },
-    "warm_swap_sec_avg": 23.97,
+    "warm_swap_sec_avg": 15.921,
+    "warm_swap_sec_including_file_writing": {
+      "scenario_b_stripe": 29.86,
+      "scenario_c_sweatshirt": 12.277,
+      "scenario_d_cardigan": 12.34
+    },
+    "warm_swap_sec_avg_including_file_writing": 18.159,
+    "warm_swap_sec_repeat_pass": {
+      "scenario_b_stripe": 10.958,
+      "scenario_c_sweatshirt": 10.069,
+      "scenario_d_cardigan": 10.096
+    },
+    "warm_swap_sec_avg_repeat_pass": 10.374,
     "warm_breakdown": {
       "scenario_b_stripe": {
-        "vton_sec": 10.046,
-        "preprocess_sec": 9.183,
-        "gaussian_inference_sec": 14.206,
-        "render_sec": 0.661,
-        "encode_and_png_sec": 2.148,
-        "ply_save_sec": 0.047,
-        "total_sec": 26.244,
+        "shared_vton_sec": 6.14,
+        "lhm_sec_excluding_writing": 21.464,
+        "preprocess_sec": 9.165,
+        "gaussian_inference_sec": 12.044,
+        "render_sec": 0.253,
+        "encode_and_png_sec": 2.211,
+        "ply_save_sec": 0.045,
+        "total_sec": 23.72,
         "gaussians": 40000,
         "ply_bytes": 2720415
       },
       "scenario_c_sweatshirt": {
-        "vton_sec": 8.041,
-        "preprocess_sec": 0.502,
-        "gaussian_inference_sec": 6.261,
-        "render_sec": 0.666,
-        "encode_and_png_sec": 2.135,
-        "ply_save_sec": 0.047,
-        "total_sec": 9.611,
+        "shared_vton_sec": 5.27,
+        "lhm_sec_excluding_writing": 4.81,
+        "preprocess_sec": 0.374,
+        "gaussian_inference_sec": 4.171,
+        "render_sec": 0.265,
+        "encode_and_png_sec": 2.154,
+        "ply_save_sec": 0.043,
+        "total_sec": 7.007,
         "gaussians": 40000,
         "ply_bytes": 2720415
       },
       "scenario_d_cardigan": {
-        "vton_sec": 8.393,
-        "preprocess_sec": 0.487,
-        "gaussian_inference_sec": 6.256,
-        "render_sec": 0.672,
-        "encode_and_png_sec": 2.113,
-        "ply_save_sec": 0.048,
-        "total_sec": 9.576,
+        "shared_vton_sec": 5.3,
+        "lhm_sec_excluding_writing": 4.78,
+        "preprocess_sec": 0.339,
+        "gaussian_inference_sec": 4.173,
+        "render_sec": 0.268,
+        "encode_and_png_sec": 2.217,
+        "ply_save_sec": 0.043,
+        "total_sec": 7.04,
         "gaussians": 40000,
         "ply_bytes": 2720415
       }
     },
-    "actual_total_a_to_d_sec": 121.848,
-    "projected_3_garment_sec": 110.986,
-    "projected_10_garment_sec": 278.778,
-    "note": "VTON and LHM ran as two processes in separate envs, one after the other; warm = VTON swap + LHM reconstruction + 144-view render + MP4/PNG/PLY writing."
+    "repeat_pass_breakdown": {
+      "scenario_a_original": {
+        "preprocess_sec": 0.354,
+        "gaussian_inference_sec": 4.198,
+        "render_sec": 0.275,
+        "total_sec": 4.826
+      },
+      "scenario_b_stripe": {
+        "preprocess_sec": 0.395,
+        "gaussian_inference_sec": 4.171,
+        "render_sec": 0.252,
+        "total_sec": 4.818
+      },
+      "scenario_c_sweatshirt": {
+        "preprocess_sec": 0.342,
+        "gaussian_inference_sec": 4.193,
+        "render_sec": 0.265,
+        "total_sec": 4.799
+      },
+      "scenario_d_cardigan": {
+        "preprocess_sec": 0.338,
+        "gaussian_inference_sec": 4.19,
+        "render_sec": 0.268,
+        "total_sec": 4.796
+      }
+    },
+    "actual_total_a_to_d_sec": 97.837,
+    "projected_3_garment_sec": 97.837,
+    "projected_10_garment_sec": 209.286,
+    "note": "VTON times come from the shared Phase 0 manifest and were not measured in this run. Headline values use Track 1's definition: VTON and LHM loads count in the initial avatar and file writing is excluded; the *_including_file_writing values add MP4/PNG/PLY output. warm = shared VTON swap + LHM reconstruction + 144-view render, first pass. repeat_pass times the same work a second time in the same process."
   },
   "vram": {
-    "peak_vram_own_gb": 21.021,
-    "peak_vram_gpu_gb": 28.505,
+    "peak_vram_own_gb": 20.986,
+    "peak_vram_gpu_gb": 20.995,
     "residual_vram_own_mib": 0,
-    "foreign_active": true,
+    "foreign_active": false,
     "stages": {
-      "vton": {
+      "shared_vton": {
         "peak_vram_own_gb": 6.848,
-        "peak_vram_gpu_gb": 21.588,
-        "residual_vram_own_mib": 0,
-        "foreign_active": true,
-        "foreign_peak_mib": 15074,
-        "wall_time_sec": 39.14,
-        "exit_code": 0,
-        "gpu_lock_held": true
+        "source": "shared manifest.json"
       },
       "lhm": {
-        "peak_vram_own_gb": 21.021,
-        "peak_vram_gpu_gb": 28.505,
+        "peak_vram_own_gb": 20.986,
+        "peak_vram_gpu_gb": 20.995,
         "residual_vram_own_mib": 0,
-        "foreign_active": true,
-        "foreign_peak_mib": 7648,
-        "wall_time_sec": 86.66,
+        "foreign_active": false,
+        "foreign_peak_mib": 0,
+        "wall_time_sec": 106.19,
         "exit_code": 0,
         "gpu_lock_held": true
       }
@@ -113,40 +157,41 @@
     }
   },
   "settings": {
-    "vton": {
-      "steps": 50,
-      "guidance_scale": 1.5,
-      "seed": 42,
-      "segmentation_free": true,
-      "category": "tops",
-      "garment_photo_type": "flat-lay"
+    "shared_vton": {
+      "source": "Phase 0 shared FASHN VTON v1.5 (fashn-ai/fashn-vton-1.5, Apache-2.0, steps=50, guidance=1.5, flat-lay, segmentation_free=True)",
+      "seeds": {
+        "scenario_a_original": null,
+        "scenario_b_stripe": 5,
+        "scenario_c_sweatshirt": 42,
+        "scenario_d_cardigan": 42
+      }
     },
     "lhm": {
       "pose_mode": "upright",
       "views": 144,
       "camera": {
         "center": [
-          -0.004601582884788513,
-          -0.4625241756439209,
-          -0.00850711390376091
+          -0.005758374929428101,
+          -0.45081567764282227,
+          -0.011262752115726471
         ],
-        "cam_y": -0.07139202356338514,
-        "focal": 3510.1909746404817,
+        "cam_y": -0.06836114406585692,
+        "focal": 3582.357588838021,
         "cy": 409.0880000000001,
         "dist": 6.0,
-        "subject_height_m": 1.7940904200077057
+        "subject_height_m": 1.7579484581947327
       },
       "betas": [
-        0.1734,
-        -0.8939,
-        -0.3159,
-        0.2704,
-        -0.0419,
-        0.2162,
-        0.0643,
-        0.2607,
-        0.1279,
-        0.0688
+        -0.1928,
+        -0.8861,
+        -0.3186,
+        0.2088,
+        -0.03,
+        0.2089,
+        0.0394,
+        0.2347,
+        0.0952,
+        0.1269
       ]
     }
   },
@@ -160,7 +205,7 @@
         "r_frame_rate": "24/1",
         "duration": "6.000000",
         "nb_read_frames": "144",
-        "bytes": 631739
+        "bytes": 626069
       },
       "scenario_b_stripe": {
         "codec_name": "h264",
@@ -170,7 +215,7 @@
         "r_frame_rate": "24/1",
         "duration": "6.000000",
         "nb_read_frames": "144",
-        "bytes": 760872
+        "bytes": 776503
       },
       "scenario_c_sweatshirt": {
         "codec_name": "h264",
@@ -180,7 +225,7 @@
         "r_frame_rate": "24/1",
         "duration": "6.000000",
         "nb_read_frames": "144",
-        "bytes": 632702
+        "bytes": 629016
       },
       "scenario_d_cardigan": {
         "codec_name": "h264",
@@ -190,7 +235,7 @@
         "r_frame_rate": "24/1",
         "duration": "6.000000",
         "nb_read_frames": "144",
-        "bytes": 658745
+        "bytes": 654351
       }
     },
     "frames": {
@@ -201,7 +246,7 @@
           1280
         ],
         "subject_height_frac_min_max": [
-          0.8297,
+          0.8289,
           0.8422
         ],
         "top_px_min_max": [
@@ -209,13 +254,13 @@
           112
         ],
         "bottom_px_min_max": [
-          1172,
-          1188
+          1171,
+          1187
         ],
         "silhouette_width_px_front_side_back": [
           323,
-          189,
-          324
+          191,
+          326
         ],
         "corner_rgb": [
           216,
@@ -223,10 +268,10 @@
           208
         ],
         "step_mean_abs_diff_min_max": [
-          2.2,
-          3.399
+          2.168,
+          3.382
         ],
-        "loop_closure_diff_350_to_0": 2.637
+        "loop_closure_diff_350_to_0": 2.651
       },
       "scenario_b_stripe": {
         "count": 36,
@@ -235,21 +280,21 @@
           1280
         ],
         "subject_height_frac_min_max": [
-          0.8336,
-          0.843
+          0.8312,
+          0.8414
         ],
         "top_px_min_max": [
-          102,
-          105
+          104,
+          107
         ],
         "bottom_px_min_max": [
-          1168,
+          1167,
           1182
         ],
         "silhouette_width_px_front_side_back": [
-          303,
-          181,
-          299
+          302,
+          193,
+          302
         ],
         "corner_rgb": [
           216,
@@ -257,10 +302,10 @@
           208
         ],
         "step_mean_abs_diff_min_max": [
-          2.86,
-          4.211
+          3.072,
+          4.485
         ],
-        "loop_closure_diff_350_to_0": 3.312
+        "loop_closure_diff_350_to_0": 3.723
       },
       "scenario_c_sweatshirt": {
         "count": 36,
@@ -269,21 +314,21 @@
           1280
         ],
         "subject_height_frac_min_max": [
-          0.8305,
-          0.8414
+          0.8297,
+          0.8422
         ],
         "top_px_min_max": [
-          109,
-          111
+          108,
+          110
         ],
         "bottom_px_min_max": [
-          1171,
+          1170,
           1186
         ],
         "silhouette_width_px_front_side_back": [
-          312,
-          194,
-          310
+          308,
+          198,
+          306
         ],
         "corner_rgb": [
           216,
@@ -291,10 +336,10 @@
           208
         ],
         "step_mean_abs_diff_min_max": [
-          2.438,
-          4.403
+          2.424,
+          4.325
         ],
-        "loop_closure_diff_350_to_0": 2.912
+        "loop_closure_diff_350_to_0": 2.888
       },
       "scenario_d_cardigan": {
         "count": 36,
@@ -303,7 +348,7 @@
           1280
         ],
         "subject_height_frac_min_max": [
-          0.8328,
+          0.8312,
           0.8438
         ],
         "top_px_min_max": [
@@ -311,13 +356,13 @@
           109
         ],
         "bottom_px_min_max": [
-          1173,
+          1171,
           1187
         ],
         "silhouette_width_px_front_side_back": [
-          312,
-          219,
-          308
+          308,
+          226,
+          310
         ],
         "corner_rgb": [
           216,
@@ -325,10 +370,10 @@
           208
         ],
         "step_mean_abs_diff_min_max": [
-          2.354,
-          4.714
+          2.396,
+          4.716
         ],
-        "loop_closure_diff_350_to_0": 2.943
+        "loop_closure_diff_350_to_0": 2.967
       }
     }
   },
@@ -558,24 +603,6 @@
     ]
   },
   "runtime_files_opened": {
-    "vton": [
-      {
-        "path": "/home/higgs/turntable-vton-bench/cache/hf/hub/models--fashn-ai--fashn-human-parser/snapshots/1f80c34dbab321c5730dda5c3fea279fd3e97498/model.safetensors",
-        "bytes": 256146352
-      },
-      {
-        "path": "/home/higgs/turntable-vton-bench/third_party/fashn_weights/dwpose/dw-ll_ucoco_384.onnx",
-        "bytes": 134399116
-      },
-      {
-        "path": "/home/higgs/turntable-vton-bench/third_party/fashn_weights/dwpose/yolox_l.onnx",
-        "bytes": 216746733
-      },
-      {
-        "path": "/home/higgs/turntable-vton-bench/third_party/fashn_weights/model.safetensors",
-        "bytes": 1943668048
-      }
-    ],
     "lhm": [
       {
         "path": "/home/higgs/turntable-vton-bench/cache/torch/hub/checkpoints/dinov2_vitl14_reg4_pretrain.pth",
@@ -673,7 +700,17 @@
         "path": "/home/higgs/turntable-vton-bench/third_party/lhm_weights/LHM-1B/model.safetensors",
         "bytes": 6852462632
       }
-    ]
+    ],
+    "note": "FASHN VTON was not run here; its licence rows come from the file audit of the earlier Track 2 run (commit b27f51a)."
+  },
+  "superseded_files": {
+    "files": [
+      "vton_2d/",
+      "vram_vton.json",
+      "debug/pose_probe.png",
+      "debug/user_fullbody_clean_*.png"
+    ],
+    "note": "Left over from the first run, which used its own VTON images; not used here."
   },
   "observed_defects": [
     {
@@ -685,7 +722,7 @@
     {
       "scenario": "all",
       "view": "60-300 deg",
-      "defect": "Skirt colour bleeds over the top's back/side hem (clear on A and C at 120 and 240 deg, visible on B at 120 deg, slight on D).",
+      "defect": "Skirt colour bleeds over the top's back/side hem (clear on A and C at 120 and 240 deg, visible on B at 120 deg and faintly at 240 deg, slight on D).",
       "cause": "Unseen-region prediction by LHM from one front photo."
     },
     {
@@ -697,8 +734,14 @@
     {
       "scenario": "scenario_b_stripe",
       "view": "all",
-      "defect": "Navy stripes render lighter and softer than the garment photo; sleeve stripes break up at some side angles.",
-      "cause": "Gaussian size versus stripe width; FASHN also merges two stripes near the lower hem in 2D."
+      "defect": "Navy stripes render lighter and softer than in the shared 2D image; stripes break up on the sleeves and on the torso side at 60 and 300 deg.",
+      "cause": "Probably Gaussian size versus stripe width; not isolated by a test."
+    },
+    {
+      "scenario": "scenario_d_cardigan",
+      "view": "front",
+      "defect": "A thin cord-like line hangs on the skirt below the cardigan hem; the original skirt photo does not show it.",
+      "cause": "Already present in the shared 2D VTON image."
     },
     {
       "scenario": "all",
@@ -709,7 +752,7 @@
     {
       "scenario": "experiment",
       "view": "front",
-      "defect": "80,000-Gaussian variant was rejected: slightly darker stripes, but the face changed and inference took about twice as long.",
+      "defect": "80,000-Gaussian variant (tested on the first run's inputs, not the shared images) was rejected: slightly darker stripes, but the face changed and inference took about twice as long.",
       "cause": "LHM-1B was trained with 40,000 query points."
     }
   ],

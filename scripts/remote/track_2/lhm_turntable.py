@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Track 2 stage 2: LHM single-image 3DGS avatar + static 360-degree orbit (envs/track2).
 
+- Input: the four shared Phase 0 FASHN VTON images, checked against their manifest.json.
 - One process: load once, then reconstruct + render scenarios A..D.
 - Body shape/pose come from scenario A only and are reused for B..D, because it is the
   same person in the same pose; only the image conditioning changes.
 - Gaussians are posed once and the *camera* orbits, so no motion is involved.
 - Rasterisation uses gsplat (Apache-2.0) rather than Inria's rasteriser.
 """
-import argparse, json, math, os, subprocess, sys, time
+import argparse, hashlib, json, math, os, subprocess, sys, time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -101,7 +102,8 @@ class LHMTurntable:
                     lhand_pose=lh, rhand_pose=rh, expr=z(100), trans=z(3))
 
     @torch.no_grad()
-    def reconstruct(self, path, params, dbg):
+    def reconstruct(self, path, params, dbg, name=None):
+        name = name or path.stem
         t0 = sync()
         mask = (self.seg(img_path=str(path), bbox=None).masks * 255).astype(np.uint8)
         image, _, _ = self.hl.infer_preprocess_image(
@@ -111,8 +113,8 @@ class LHMTurntable:
         b = [int(v) for v in self.face(rgb)]
         head = rgb[:, max(b[1], 0):b[3], max(b[0], 0):b[2]].permute(1, 2, 0).cpu().numpy()
         head = cv2.resize(head, (self.head_size, self.head_size), interpolation=cv2.INTER_AREA)
-        Image.fromarray((image[0].permute(1, 2, 0).numpy() * 255).astype(np.uint8)).save(dbg / f"{path.stem}_input.png")
-        Image.fromarray(head).save(dbg / f"{path.stem}_head.png")
+        Image.fromarray((image[0].permute(1, 2, 0).numpy() * 255).astype(np.uint8)).save(dbg / f"{name}_input.png")
+        Image.fromarray(head).save(dbg / f"{name}_head.png")
         head = torch.from_numpy(head / 255.0).float().permute(2, 0, 1)[None]
         t1 = sync()
         sp = {k: v.clone() for k, v in params.items()}
@@ -190,8 +192,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--lhm-root", required=True, type=Path)
     ap.add_argument("--weights", required=True, type=Path)
-    ap.add_argument("--person", required=True, type=Path)
-    ap.add_argument("--vton-dir", required=True, type=Path)
+    ap.add_argument("--shared-dir", required=True, type=Path, help="shared Phase 0 VTON images + manifest.json")
     ap.add_argument("--out", required=True, type=Path)
     ap.add_argument("--pose", choices=["est", "neutral", "upright"], default="upright")
     ap.add_argument("--views", type=int, default=144, help="video frames per turn; canonical frames = every views/36-th")
@@ -200,15 +201,23 @@ def main():
     ap.add_argument("--probe", action="store_true")
     a = ap.parse_args()
     assert a.views % 36 == 0
-    for k in ("lhm_root", "weights", "person", "vton_dir", "out"):
+    for k in ("lhm_root", "weights", "shared_dir", "out"):
         setattr(a, k, getattr(a, k).resolve())
     dbg = a.out / "debug"
     dbg.mkdir(parents=True, exist_ok=True)
     bg = (0xD8, 0xD6, 0xD0)
+    manifest = json.loads((a.shared_dir / "manifest.json").read_text())
+    inputs, shas = {}, {}
+    for sid in SCENARIOS:
+        inputs[sid] = a.shared_dir / f"{sid}_720x1280.png"
+        shas[sid] = hashlib.sha256(inputs[sid].read_bytes()).hexdigest()
+        assert shas[sid] == manifest["files"][inputs[sid].name]["sha256"], f"{sid}: input differs from manifest"
+    a.person = inputs["scenario_a_original"]
 
     t0 = time.perf_counter()
     m = LHMTurntable(a.lhm_root, a.weights, a.points)
-    rep = {"model_load_sec": round(sync() - t0, 3), "pose_mode": a.pose, "points": a.points, "views": a.views, "scenarios": {}}
+    rep = {"model_load_sec": round(sync() - t0, 3), "pose_mode": a.pose, "points": a.points, "views": a.views, "scenarios": {},
+           "input_dir": str(a.shared_dir), "input_sha256": shas, "shared_vton_manifest": manifest}
     t = sync()
     betas, rotvec = m.estimate_body(a.person)
     params = m.smplx(betas, rotvec, a.pose)
@@ -227,8 +236,7 @@ def main():
     fr = None
     for sid in a.only:
         t = sync()
-        path = a.person if sid == "scenario_a_original" else a.vton_dir / f"{sid}.png"
-        g, tm = m.reconstruct(path, params, dbg)
+        g, tm = m.reconstruct(inputs[sid], params, dbg, sid)
         if fr is None:
             fr = framing(g, dist=6.0, frac=0.82)
             rep["camera"] = {k: v for k, v in fr.items()}
@@ -248,6 +256,15 @@ def main():
                                  "ply_save_sec": round(sync() - t3, 3), "total_sec": round(sync() - t, 3),
                                  "gaussians": int(g.xyz.shape[0]), "ply_bytes": ply.stat().st_size}
         print(sid, rep["scenarios"][sid], flush=True)
+    # Second pass, timing only: separates one-off warm-up cost from the steady state. Outputs are not rewritten.
+    rep["repeat_pass"] = {}
+    for sid in a.only:
+        t = sync()
+        g, tm = m.reconstruct(inputs[sid], params, dbg, sid)
+        t1 = sync()
+        render(g, fr, a.views, bg)
+        rep["repeat_pass"][sid] = {**tm, "render_sec": round(sync() - t1, 3), "total_sec": round(sync() - t, 3)}
+        print("repeat", sid, rep["repeat_pass"][sid], flush=True)
     rep["torch_peak_alloc_gb"] = round(torch.cuda.max_memory_allocated() / 2**30, 3)
     # files opened by native code (torch.jit / torch.load zip reader may bypass Python's open)
     pm = a.lhm_root / "pretrained_models"
