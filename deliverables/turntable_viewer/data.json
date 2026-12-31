@@ -1,7 +1,5 @@
 {
   "frame_count": 36,
-  "width": 720,
-  "height": 1280,
   "scenarios": [
     {
       "id": "scenario_a_original",
@@ -33,8 +31,9 @@
       "garment_detail": 22,
       "multi_swap_consistency": 22,
       "rotation_360": 23,
-      "label_ko": "Track 1: 2D VTON → Wan2.2 영상",
-      "stack": "FASHN VTON v1.5 + Wan2.2-I2V-A14B (40 steps, bf16)",
+      "label_ko": "Track 1: 2D → Wan2.2-I2V-A14B",
+      "stack": "Shared FASHN VTON v1.5 + Wan2.2-I2V-A14B (720×1280, 40 steps, bf16)",
+      "resolution": "720×1280 (24fps)",
       "license_status": "CONDITIONAL",
       "license_badge": "조건부 상용 (FASHN Parser 제거 시 Clean)",
       "initial_sec": 1122.65,
@@ -47,8 +46,8 @@
       "peak_vram_gb": 95.04,
       "cum_3_sec": 4340.96,
       "cum_10_sec": 11850.35,
-      "strengths": "최고 첫인상 인물/헤어 실사감(23/25), 뒷면 치마 주름·가디건 무지 뒷면 자연스러움",
-      "caveats": "벌당 17.9분·95GB VRAM, 스트라이프 후면 하단 미세 슬릿, 뒷면 사진 미반영(추론)"
+      "strengths": "4트랙 중 최고 첫인상 실사감(23/25), 루프 오차 최저(1.8~2.2), 단일 시드 안정성",
+      "caveats": "벌당 17.9분·95GB VRAM(여유<75GB 시 FP8/오프로드 필요), B 후면 미세 슬릿, 뒷면 사진 미반영"
     },
     "track_2": {
       "total": 87,
@@ -58,22 +57,23 @@
       "garment_detail": 20,
       "multi_swap_consistency": 23,
       "rotation_360": 22,
-      "label_ko": "Track 2: 2D VTON → LHM-1B 3DGS",
-      "stack": "FASHN VTON v1.5 + LHM-1B (40K Gaussians) + gsplat",
+      "label_ko": "Track 2: 2D → LHM-1B 3DGS",
+      "stack": "Shared FASHN VTON v1.5 + LHM-1B (40K Gaussians) + gsplat (720×1280)",
+      "resolution": "720×1280 (24fps)",
       "license_status": "NON_COMMERCIAL",
-      "license_badge": "현 상태 상용 불가 (SMPL-X·Sapiens·Multi-HMR 등 NC)",
-      "initial_sec": 49.94,
-      "warm_swap_sec": 23.97,
+      "license_badge": "현 상태 상용 불가 (SMPL-X·Sapiens·Multi-HMR 등 NC 8종)",
+      "initial_sec": 50.07,
+      "warm_swap_sec": 15.92,
       "warm_swap_per_garment": {
-        "scenario_b_stripe": 36.29,
-        "scenario_c_sweatshirt": 17.65,
-        "scenario_d_cardigan": 17.97
+        "scenario_b_stripe": 27.6,
+        "scenario_c_sweatshirt": 10.08,
+        "scenario_d_cardigan": 10.08
       },
-      "peak_vram_gb": 21.02,
-      "cum_3_sec": 121.85,
-      "cum_10_sec": 289.64,
-      "strengths": "최고 교체 속도(17.7~24초/벌, 10벌 4.8분), 21GB VRAM, 2.72MB PLY, 높은 정면 실사감",
-      "caveats": "SMPL-X/Sapiens 등 8개 NC 컴포넌트, 40K Gaussian 흐림(원본 글자·치마 뒷주름 손실)"
+      "peak_vram_gb": 20.99,
+      "cum_3_sec": 97.84,
+      "cum_10_sec": 209.29,
+      "strengths": "최고 교체 속도(평균 15.9s·반복 10.4s, 10벌 3.5분), 21GB VRAM, 2.72MB PLY, 높은 정면 실사감",
+      "caveats": "SMPL-X/Sapiens 등 8개 NC 컴포넌트, 40K Gaussian 흐림(원본 글자·치마 뒷주름 손실·밑단 번짐)"
     },
     "track_3": {
       "total": 92,
@@ -84,7 +84,8 @@
       "multi_swap_consistency": 25,
       "rotation_360": 24,
       "label_ko": "Track 3: GNM 3D + Warp XPBD + Cycles",
-      "stack": "GNM Head/Body + Mode 2 + NVIDIA Warp XPBD + Cycles CUDA",
+      "stack": "GNM Head/Body + Mode 2 + NVIDIA Warp XPBD + Cycles CUDA (720×1280)",
+      "resolution": "720×1280 (24fps)",
       "license_status": "COMMERCIAL_OK",
       "license_badge": "100% 상용 Clean (Apache-2.0, NC 0건)",
       "initial_sec": 169.54,
@@ -98,7 +99,33 @@
       "cum_3_sec": 911.67,
       "cum_10_sec": 2643.31,
       "strengths": "최고 총점(92/100)·앞/뒤 실측 정확도(3D 단추 8개·스트라이프 정합)·100% 인물/하의 고정·4.48GB VRAM·상용 Clean",
-      "caveats": "얼굴/헤어 3D CG 격차(19/25), 서버 Cycles 렌더 비중(184s/벌 — 웹GL 전환 시 단축 가능)"
+      "caveats": "얼굴/헤어 3D CG 격차(19/25), 서버 Cycles 렌더 비중(184s/벌 — 웹 R3F 전환 시 ~61s)"
+    },
+    "track_4": {
+      "total": 81,
+      "verdict": "PASS",
+      "veto": 0,
+      "identity_hair": 20,
+      "garment_detail": 20,
+      "multi_swap_consistency": 20,
+      "rotation_360": 21,
+      "label_ko": "Track 4: 2D → Wan2.2-TI2V-5B (경량)",
+      "stack": "Shared FASHN VTON v1.5 + Wan2.2-TI2V-5B (704×1280, 24fps, 50 steps, bf16)",
+      "resolution": "704×1280 (24fps)",
+      "license_status": "CONDITIONAL",
+      "license_badge": "조건부 상용 (FASHN Parser 제거 시 Clean)",
+      "initial_sec": 146.55,
+      "warm_swap_sec": 141.54,
+      "warm_swap_per_garment": {
+        "scenario_b_stripe": 142.0,
+        "scenario_c_sweatshirt": 141.21,
+        "scenario_d_cardigan": 141.4
+      },
+      "peak_vram_gb": 54.27,
+      "cum_3_sec": 571.17,
+      "cum_10_sec": 1561.95,
+      "strengths": "Track 1(A14B) 대비 7.6배 고속(141.5s vs 1072.8s), VRAM 42.9% 절감(54.3GB vs 95.0GB), Apache-2.0",
+      "caveats": "A14B 대비 -9점: 3/4 측면 얼굴 변화, B 어깨 줄무늬 불규칙·C 소매 팽창, 루프 점프(MAE 2.7~6.3), 시드/역회전 민감"
     }
   }
 }

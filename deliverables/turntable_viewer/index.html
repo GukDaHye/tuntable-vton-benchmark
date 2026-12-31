@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>360° Turntable VTON Benchmark Viewer</title>
+<title>360° Turntable VTON Benchmark Viewer (4 Tracks)</title>
 <style>
   :root {
     --bg: #0f1115;
@@ -27,25 +27,26 @@
     flex-direction: column;
   }
   header {
-    padding: 14px 22px;
+    padding: 12px 20px;
     border-bottom: 1px solid var(--border);
     background: var(--panel);
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: 10px;
   }
-  .brand h1 { font-size: 17px; font-weight: 700; letter-spacing: -0.02em; }
-  .brand p { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .brand h1 { font-size: 16px; font-weight: 700; letter-spacing: -0.02em; }
+  .brand p { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
   .controls-bar {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 8px;
     align-items: center;
   }
   .seg-group {
     display: inline-flex;
+    flex-wrap: wrap;
     background: var(--bg);
     border: 1px solid var(--border);
     border-radius: 10px;
@@ -56,9 +57,9 @@
     border: none;
     background: transparent;
     color: var(--muted);
-    padding: 7px 12px;
+    padding: 6px 10px;
     border-radius: 7px;
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 600;
     cursor: pointer;
     transition: all 0.14s ease;
@@ -70,15 +71,13 @@
     flex: 1;
     display: grid;
     grid-template-columns: 1fr 370px;
-    gap: 18px;
-    padding: 18px 22px;
-    max-width: 1520px;
+    gap: 16px;
+    padding: 16px 20px;
+    max-width: 1600px;
     width: 100%;
     margin: 0 auto;
   }
-  main.compare-layout {
-    grid-template-columns: 1fr;
-  }
+  main.compare-layout { grid-template-columns: 1fr; }
   .stage-card {
     background: var(--panel);
     border: 1px solid var(--border);
@@ -100,7 +99,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 620px;
+    min-height: 600px;
     max-height: 72vh;
   }
   .stage-viewport:active { cursor: grabbing; }
@@ -114,11 +113,16 @@
   }
   .compare-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     gap: 10px;
     width: 100%;
     padding: 10px;
     background: #12151c;
+  }
+  .compare-grid.two-col {
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 960px;
+    margin: 0 auto;
   }
   .compare-col {
     background: #d8d6d0;
@@ -131,16 +135,17 @@
   .compare-col-head {
     background: #181c24;
     color: var(--text);
-    padding: 8px 10px;
-    font-size: 12px;
+    padding: 7px 9px;
+    font-size: 11.5px;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 6px;
   }
   .compare-col img {
     width: 100%;
     aspect-ratio: 9 / 16;
-    max-height: 62vh;
+    max-height: 60vh;
     object-fit: contain;
     pointer-events: none;
     display: block;
@@ -150,7 +155,7 @@
     bottom: 12px;
     left: 50%;
     transform: translateX(-50%);
-    background: rgba(15, 17, 21, 0.80);
+    background: rgba(15, 17, 21, 0.82);
     color: #fff;
     font-size: 12px;
     padding: 5px 12px;
@@ -162,7 +167,7 @@
     position: absolute;
     top: 12px;
     right: 12px;
-    background: rgba(15, 17, 21, 0.84);
+    background: rgba(15, 17, 21, 0.86);
     color: #fff;
     font-size: 13px;
     font-weight: 700;
@@ -180,58 +185,26 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
   }
   .btn {
     border: 1px solid var(--border);
     background: var(--panel-2);
     color: var(--text);
-    padding: 7px 12px;
+    padding: 7px 11px;
     border-radius: 8px;
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 600;
     cursor: pointer;
   }
   .btn:hover { border-color: var(--accent); }
   .btn.active { background: var(--accent); color: #0a101b; border-color: var(--accent); }
-  input[type="range"] {
-    flex: 1;
-    min-width: 160px;
-    accent-color: var(--accent);
-    cursor: pointer;
-  }
-  .side-panel {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-  .card {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 15px;
-  }
-  .card h2 {
-    font-size: 14px;
-    font-weight: 700;
-    margin-bottom: 10px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  .score-big {
-    font-size: 26px;
-    font-weight: 800;
-    color: var(--green);
-    font-variant-numeric: tabular-nums;
-  }
-  .badge {
-    display: inline-block;
-    font-size: 11px;
-    font-weight: 700;
-    padding: 3px 8px;
-    border-radius: 999px;
-  }
+  input[type="range"] { flex: 1; min-width: 150px; accent-color: var(--accent); cursor: pointer; }
+  .side-panel { display: flex; flex-direction: column; gap: 14px; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
+  .card h2 { font-size: 13.5px; font-weight: 700; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+  .score-big { font-size: 24px; font-weight: 800; color: var(--green); font-variant-numeric: tabular-nums; }
+  .badge { display: inline-block; font-size: 10.5px; font-weight: 700; padding: 3px 7px; border-radius: 999px; white-space: nowrap; }
   .badge.ok { background: rgba(56, 211, 159, 0.16); color: var(--green); border: 1px solid rgba(56, 211, 159, 0.35); }
   .badge.warn { background: rgba(245, 185, 66, 0.16); color: var(--amber); border: 1px solid rgba(245, 185, 66, 0.35); }
   .badge.nc { background: rgba(242, 109, 109, 0.16); color: var(--red); border: 1px solid rgba(242, 109, 109, 0.35); }
@@ -239,47 +212,33 @@
   .bar-label { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
   .bar-track { height: 7px; background: var(--bg); border-radius: 999px; overflow: hidden; }
   .bar-fill { height: 100%; background: var(--accent); border-radius: 999px; }
-  .kv-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    margin-top: 6px;
-  }
-  .kv {
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: 9px;
-    padding: 9px 10px;
-  }
-  .kv .k { font-size: 11px; color: var(--muted); }
-  .kv .v { font-size: 14px; font-weight: 700; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .kv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+  .kv { background: var(--bg); border: 1px solid var(--border); border-radius: 9px; padding: 8px 10px; }
+  .kv .k { font-size: 10.5px; color: var(--muted); }
+  .kv .v { font-size: 13.5px; font-weight: 700; margin-top: 2px; font-variant-numeric: tabular-nums; }
   .note-text { font-size: 12px; color: var(--muted); line-height: 1.5; margin-top: 8px; }
-  .mp4-link {
-    display: inline-block;
-    margin-top: 10px;
-    font-size: 12px;
-    color: var(--accent);
-    text-decoration: none;
-  }
+  .mp4-link { display: inline-block; margin-top: 10px; font-size: 12px; color: var(--accent); text-decoration: none; }
   .mp4-link:hover { text-decoration: underline; }
-  @media (max-width: 960px) {
+  @media (max-width: 1080px) {
     main { grid-template-columns: 1fr; }
-    .compare-grid { grid-template-columns: 1fr; }
+    .compare-grid { grid-template-columns: repeat(2, 1fr); }
   }
 </style>
 </head>
 <body>
 <header>
   <div class="brand">
-    <h1>360° Turntable VTON Benchmark Viewer</h1>
-    <p>H200 공정 비교 — Track 1 (2D→Wan2.2) vs Track 2 (3DGS LHM-1B) vs Track 3 (GNM 3D + Warp XPBD + Cycles)</p>
+    <h1>360° Turntable VTON Benchmark Viewer (4 Tracks)</h1>
+    <p>H200 공정 비교 — Track 1 (Wan2.2-A14B) vs Track 2 (LHM-1B 3DGS) vs Track 3 (GNM 3D) vs Track 4 (Wan2.2-TI2V-5B)</p>
   </div>
   <div class="controls-bar">
     <div class="seg-group" id="track-group" role="tablist" aria-label="Track selector">
-      <button class="seg-btn active" data-track="track_1">Track 1 · 2D→영상 (90)</button>
-      <button class="seg-btn" data-track="track_2">Track 2 · 3DGS (87)</button>
-      <button class="seg-btn" data-track="track_3">Track 3 · GNM 3D (92)</button>
-      <button class="seg-btn" data-track="compare">3트랙 동시 비교</button>
+      <button class="seg-btn active" data-track="track_1">T1 · A14B (90)</button>
+      <button class="seg-btn" data-track="track_2">T2 · 3DGS (87)</button>
+      <button class="seg-btn" data-track="track_3">T3 · GNM 3D (92)</button>
+      <button class="seg-btn" data-track="track_4">T4 · 5B (81)</button>
+      <button class="seg-btn" data-track="compare_wan">A14B vs 5B</button>
+      <button class="seg-btn" data-track="compare">4트랙 동시 비교</button>
     </div>
     <div class="seg-group" id="garment-group" role="tablist" aria-label="Garment selector">
       <button class="seg-btn active" data-scenario="scenario_a_original">원본</button>
@@ -295,17 +254,21 @@
     <div class="stage-viewport" id="stage" aria-label="360 degree drag turntable stage">
       <img id="single-frame" class="single-img" alt="Turntable frame" />
       <div id="compare-grid" class="compare-grid" style="display:none;">
-        <div class="compare-col">
-          <div class="compare-col-head"><span><strong>Track 1</strong> · Wan2.2 14B</span><span class="badge warn">90점 · 1073s</span></div>
+        <div class="compare-col" data-cmp="track_1">
+          <div class="compare-col-head"><span><strong>T1</strong> Wan2.2-A14B</span><span class="badge warn">90 · 1073s</span></div>
           <img id="cmp-track_1" alt="Track 1 frame" />
         </div>
-        <div class="compare-col">
-          <div class="compare-col-head"><span><strong>Track 2</strong> · LHM 3DGS</span><span class="badge nc">87점 · 24s · NC</span></div>
+        <div class="compare-col" data-cmp="track_2">
+          <div class="compare-col-head"><span><strong>T2</strong> LHM 3DGS</span><span class="badge nc">87 · 16s · NC</span></div>
           <img id="cmp-track_2" alt="Track 2 frame" />
         </div>
-        <div class="compare-col">
-          <div class="compare-col-head"><span><strong>Track 3</strong> · GNM 3D</span><span class="badge ok">92점 · 247s · Clean</span></div>
+        <div class="compare-col" data-cmp="track_3">
+          <div class="compare-col-head"><span><strong>T3</strong> GNM 3D</span><span class="badge ok">92 · 247s · Clean</span></div>
           <img id="cmp-track_3" alt="Track 3 frame" />
+        </div>
+        <div class="compare-col" data-cmp="track_4">
+          <div class="compare-col-head"><span><strong>T4</strong> Wan2.2-5B</span><span class="badge warn">81 · 142s (7.6×)</span></div>
+          <img id="cmp-track_4" alt="Track 4 frame" />
         </div>
       </div>
       <div class="angle-pill" id="angle-readout">0° (1 / 36)</div>
@@ -370,6 +333,7 @@
 <script>
 (function() {
   const FRAME_COUNT = 36;
+  const ALL_TRACKS = ["track_1", "track_2", "track_3", "track_4"];
   const state = {
     track: "track_1",
     scenario: "scenario_a_original",
@@ -396,7 +360,7 @@
 
   const preloaded = new Set();
   function preloadSet(track, scenario) {
-    const tracks = track === "compare" ? ["track_1", "track_2", "track_3"] : [track];
+    const tracks = track === "compare" ? ALL_TRACKS : (track === "compare_wan" ? ["track_1", "track_4"] : [track]);
     for (const t of tracks) {
       const key = `${t}:${scenario}`;
       if (preloaded.has(key)) continue;
@@ -415,13 +379,18 @@
     readout.textContent = `${deg}° (${idx + 1} / ${FRAME_COUNT})`;
     slider.value = String(idx);
 
-    if (state.track === "compare") {
+    if (state.track === "compare" || state.track === "compare_wan") {
       singleImg.style.display = "none";
       compareGrid.style.display = "grid";
       sidePanel.style.display = "none";
       mainLayout.classList.add("compare-layout");
-      for (const t of ["track_1", "track_2", "track_3"]) {
-        document.getElementById(`cmp-${t}`).src = frameUrl(t, state.scenario, idx);
+      const visible = state.track === "compare" ? ALL_TRACKS : ["track_1", "track_4"];
+      compareGrid.classList.toggle("two-col", visible.length === 2);
+      for (const t of ALL_TRACKS) {
+        const col = compareGrid.querySelector(`[data-cmp="${t}"]`);
+        const show = visible.includes(t);
+        col.style.display = show ? "flex" : "none";
+        if (show) document.getElementById(`cmp-${t}`).src = frameUrl(t, state.scenario, idx);
       }
     } else {
       singleImg.style.display = "block";
@@ -434,7 +403,7 @@
   }
 
   function updateMeta() {
-    if (!state.data || state.track === "compare") return;
+    if (!state.data || state.track.startsWith("compare")) return;
     const t = state.data.tracks[state.track];
     document.getElementById("meta-track-name").textContent = t.label_ko;
     document.getElementById("meta-score").textContent = `${t.total} / 100`;
@@ -462,11 +431,9 @@
     document.getElementById("m-str").textContent = t.strengths;
     document.getElementById("m-cav").textContent = t.caveats;
 
-    const mp4 = document.getElementById("mp4-link");
-    mp4.href = `videos/${state.track}/${state.scenario}.mp4`;
+    document.getElementById("mp4-link").href = `videos/${state.track}/${state.scenario}.mp4`;
   }
 
-  // Track & scenario buttons
   document.getElementById("track-group").addEventListener("click", e => {
     const btn = e.target.closest("[data-track]");
     if (!btn) return;
@@ -487,19 +454,11 @@
     renderFrame();
   });
 
-  // Slider & jump buttons
-  slider.addEventListener("input", () => {
-    state.frame = Number(slider.value);
-    renderFrame();
-  });
+  slider.addEventListener("input", () => { state.frame = Number(slider.value); renderFrame(); });
   document.querySelectorAll("[data-jump]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      state.frame = Number(btn.dataset.jump);
-      renderFrame();
-    });
+    btn.addEventListener("click", () => { state.frame = Number(btn.dataset.jump); renderFrame(); });
   });
 
-  // Pointer drag 360 scrubbing
   stage.addEventListener("pointerdown", e => {
     state.dragging = true;
     state.dragStartX = e.clientX;
@@ -518,13 +477,11 @@
   stage.addEventListener("pointerup", endDrag);
   stage.addEventListener("pointercancel", endDrag);
 
-  // Keyboard arrows
   window.addEventListener("keydown", e => {
     if (e.key === "ArrowRight") { state.frame = (state.frame + 1) % FRAME_COUNT; renderFrame(); }
     else if (e.key === "ArrowLeft") { state.frame = (state.frame - 1 + FRAME_COUNT) % FRAME_COUNT; renderFrame(); }
   });
 
-  // Auto-play toggle
   let timer = null;
   btnPlay.addEventListener("click", () => {
     state.playing = !state.playing;
@@ -532,24 +489,16 @@
     btnPlay.textContent = state.playing ? "⏸ 일시정지" : "▶ 자동 회전";
     if (state.playing) {
       timer = setInterval(() => {
-        if (!state.dragging) {
-          state.frame = (state.frame + 1) % FRAME_COUNT;
-          renderFrame();
-        }
+        if (!state.dragging) { state.frame = (state.frame + 1) % FRAME_COUNT; renderFrame(); }
       }, 95);
-    } else if (timer) {
-      clearInterval(timer);
-      timer = null;
-    }
+    } else if (timer) { clearInterval(timer); timer = null; }
   });
 
-  fetch("data.json")
-    .then(r => r.json())
-    .then(d => {
-      state.data = d;
-      preloadSet(state.track, state.scenario);
-      renderFrame();
-    });
+  fetch("data.json").then(r => r.json()).then(d => {
+    state.data = d;
+    preloadSet(state.track, state.scenario);
+    renderFrame();
+  });
 })();
 </script>
 </body>

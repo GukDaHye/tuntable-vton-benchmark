@@ -5,12 +5,9 @@
   "angle_before_drag": "0° (1 / 36)",
   "angle_after_drag": "180° (19 / 36)",
   "drag_changed_angle": true,
-  "src_before_drag": "frames/track_1/scenario_d_cardigan/f_00.webp",
-  "src_after_drag": "frames/track_1/scenario_d_cardigan/f_18.webp",
-  "track3_check": {
-    "angle": "60° (7 / 36)",
-    "score": "92 / 100"
-  },
+  "src_before_drag": "frames/track_4/scenario_d_cardigan/f_00.webp",
+  "src_after_drag": "frames/track_4/scenario_d_cardigan/f_18.webp",
+  "track4_score": "81 / 100",
   "compare_mode_images": [
     {
       "t": "track_1",
@@ -29,6 +26,12 @@
       "w": 720,
       "h": 1280,
       "src": "frames/track_3/scenario_b_stripe/f_18.webp"
+    },
+    {
+      "t": "track_4",
+      "w": 704,
+      "h": 1280,
+      "src": "frames/track_4/scenario_b_stripe/f_18.webp"
     }
   ],
   "all_checks_passed": true
