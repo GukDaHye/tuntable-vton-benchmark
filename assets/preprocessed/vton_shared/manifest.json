@@ -1,0 +1,39 @@
+{
+  "source": "Phase 0 shared FASHN VTON v1.5 (fashn-ai/fashn-vton-1.5, Apache-2.0, steps=50, guidance=1.5, flat-lay, segmentation_free=True)",
+  "shared_by_tracks": [
+    "track_1",
+    "track_2",
+    "track_4"
+  ],
+  "seeds": {
+    "scenario_a_original": null,
+    "scenario_b_stripe": 5,
+    "scenario_c_sweatshirt": 42,
+    "scenario_d_cardigan": 42
+  },
+  "vton_warm_sec": {
+    "scenario_b_stripe": 6.14,
+    "scenario_c_sweatshirt": 5.27,
+    "scenario_d_cardigan": 5.3
+  },
+  "vton_model_load_sec": 6.05,
+  "vton_peak_vram_own_gb": 6.848,
+  "files": {
+    "scenario_a_original_720x1280.png": {
+      "bytes": 815771,
+      "sha256": "e31d2bd6b8f8d3d37694f3264a38b84c8d93214e87a30991c96396e34f5d0785"
+    },
+    "scenario_b_stripe_720x1280.png": {
+      "bytes": 853588,
+      "sha256": "c1d04b1d3592e627096c5f7e24aefe6bbee55792a47ad7e256fc64ed643e3c0f"
+    },
+    "scenario_c_sweatshirt_720x1280.png": {
+      "bytes": 788831,
+      "sha256": "ff1ddadff3ff6316398ae9484016389c39ea914c301e9dea9c18b2abf7165054"
+    },
+    "scenario_d_cardigan_720x1280.png": {
+      "bytes": 785045,
+      "sha256": "f0dcc873cd34037b4391564b52021ab33a22a310f02cd55e32daf31fb5da8f67"
+    }
+  }
+}

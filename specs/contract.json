@@ -10,6 +10,13 @@
     "user_fullbody_raw": "assets/samples/user_fullbody.jpg",
     "user_fullbody_clean": "assets/preprocessed/user_fullbody_clean.png",
     "user_fullbody_clean_720x1280": "assets/preprocessed/user_fullbody_clean_720x1280.png",
+    "shared_vton_dir": "assets/preprocessed/vton_shared",
+    "shared_vton_inputs": {
+      "scenario_a_original": "assets/preprocessed/vton_shared/scenario_a_original_720x1280.png",
+      "scenario_b_stripe": "assets/preprocessed/vton_shared/scenario_b_stripe_720x1280.png",
+      "scenario_c_sweatshirt": "assets/preprocessed/vton_shared/scenario_c_sweatshirt_720x1280.png",
+      "scenario_d_cardigan": "assets/preprocessed/vton_shared/scenario_d_cardigan_720x1280.png"
+    },
     "garments": [
       {
         "id": "garment_1_stripe_longsleeve",
@@ -123,6 +130,13 @@
       "worktree_name": "track-3-gnm-3d",
       "primary_stack": ["GNM Head + Body (Apache-2.0)", "NVIDIA Warp XPBD (Apache-2.0)", "Blender Cycles CUDA ACES"],
       "output_dir": "outputs/track_3"
+    },
+    {
+      "id": "track_4",
+      "name": "Track 4: 2D VTON → Lightweight Video (FASHN VTON v1.5 + Wan2.2-TI2V-5B)",
+      "worktree_name": "track-4-wan5b",
+      "primary_stack": ["Shared FASHN VTON v1.5 (Apache-2.0)", "Wan2.2-TI2V-5B (Apache-2.0, 704x1280, 24fps)"],
+      "output_dir": "outputs/track_4"
     }
   ],
   "unified_output_spec": {
